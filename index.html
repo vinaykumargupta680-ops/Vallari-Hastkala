@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vallari Hastkala — Handmade Keychains &amp; Flower Bouquets</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <meta
-    name="description"
-    content="Vallari Hastkala mein har handmade keychain aur flower bouquet aapke naam, rang aur kahani ke hisaab se bante hain. Custom order karein WhatsApp par."
-  />
+  <meta name="description"
+    content="Vallari Hastkala mein har handmade keychain aur flower bouquet aapke naam, rang aur kahani ke hisaab se bante hain. Custom order karein WhatsApp par." />
 
   <!-- Google Fonts: Fraunces (headings) & Nunito Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Scroll Progress Indicator -->
   <div class="scroll-progress-track" aria-hidden="true">
@@ -35,40 +34,28 @@
     </a>
 
     <div class="mobile-header-actions">
-      <button
-        type="button"
-        class="icon-pill-btn js-open-drawer"
-        data-drawer-tab="liked"
-        aria-label="View liked products"
-      >
+      <button type="button" class="icon-pill-btn js-open-drawer" data-drawer-tab="liked"
+        aria-label="View liked products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="icon-pill-badge js-like-count">0</span>
       </button>
 
-      <button
-        type="button"
-        class="icon-pill-btn js-open-drawer"
-        data-drawer-tab="cart"
-        aria-label="View shopping cart"
-      >
+      <button type="button" class="icon-pill-btn js-open-drawer" data-drawer-tab="cart" aria-label="View shopping cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="9" cy="20" r="1.5" />
           <circle cx="18" cy="20" r="1.5" />
-          <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="icon-pill-badge js-cart-count">0</span>
       </button>
 
-      <button
-        type="button"
-        id="sidebar-toggle"
-        class="menu-toggle-btn"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="side-nav"
-      >
+      <button type="button" id="sidebar-toggle" class="menu-toggle-btn" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="side-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round" />
           <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
@@ -87,47 +74,33 @@
     <div class="side-nav-top">
       <div class="side-brand-row">
         <a href="#top" class="side-logo-link" aria-label="Vallari Hastkala Home">
-          <img
-            src="assets/logo.png"
-            alt="Vallari Hastkala"
-            class="side-logo-img"
-          />
+          <img src="assets/logo.png" alt="Vallari Hastkala" class="side-logo-img" />
         </a>
-        <button
-          type="button"
-          id="sidebar-close"
-          class="sidebar-close-btn"
-          aria-label="Close navigation menu"
-        >
+        <button type="button" id="sidebar-close" class="sidebar-close-btn" aria-label="Close navigation menu">
           &times;
         </button>
       </div>
       <p class="side-brand-sub">Handmade with care · India</p>
 
       <div class="side-quick-bar">
-        <button
-          type="button"
-          class="side-quick-btn js-open-drawer"
-          data-drawer-tab="liked"
-          aria-label="Open liked items"
-        >
+        <button type="button" class="side-quick-btn js-open-drawer" data-drawer-tab="liked"
+          aria-label="Open liked items">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+              stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>Liked</span>
           <span class="side-quick-badge js-like-count">0</span>
         </button>
 
-        <button
-          type="button"
-          class="side-quick-btn js-open-drawer"
-          data-drawer-tab="cart"
-          aria-label="Open shopping cart"
-        >
+        <button type="button" class="side-quick-btn js-open-drawer" data-drawer-tab="cart"
+          aria-label="Open shopping cart">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="9" cy="20" r="1.5" />
             <circle cx="18" cy="20" r="1.5" />
-            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+              stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>Cart</span>
           <span class="side-quick-badge js-cart-count">0</span>
@@ -207,12 +180,8 @@
       <a href="#custom-order" class="btn btn-primary btn-full side-cta-btn">
         Place a custom order
       </a>
-      <a
-        href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="side-whatsapp-link js-whatsapp-direct"
-      >
+      <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
+        target="_blank" rel="noopener noreferrer" class="side-whatsapp-link js-whatsapp-direct">
         Chat on WhatsApp &rarr;
       </a>
     </div>
@@ -227,11 +196,7 @@
         <svg class="hero-botanical-bg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
           <path
             d="M40 280C95 225 140 165 245 55M115 205C85 182 72 145 86 112C118 126 135 160 124 198ZM165 148C198 138 228 112 242 78C206 78 178 102 165 138Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
 
         <div class="container hero-grid">
@@ -270,12 +235,9 @@
             <div class="hero-frame-stack">
               <div class="hero-frame-backdrop" aria-hidden="true"></div>
               <div class="hero-image-frame">
-                <img
-                  src="images/Flower%20bouquet.jpeg"
+                <img src="images/Flower%20bouquet.jpeg"
                   alt="Handmade everlasting sunflower, red rose, and pink tulip flower bouquet by Vallari Hastkala"
-                  width="720"
-                  height="720"
-                />
+                  width="720" height="720" />
               </div>
               <div class="hero-float-card">
                 <span class="hero-float-icon" aria-hidden="true">✿</span>
@@ -302,25 +264,31 @@
 
           <!-- Category Filter Tabs -->
           <div class="category-tabs reveal" role="tablist" aria-label="Product categories">
-            <button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-filter-category="all">
+            <button type="button" class="category-tab is-active" role="tab" aria-selected="true"
+              data-filter-category="all">
               All (7)
             </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="keychains">
+            <button type="button" class="category-tab" role="tab" aria-selected="false"
+              data-filter-category="keychains">
               Key Chain · &#8377;39
             </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="hair-clips">
+            <button type="button" class="category-tab" role="tab" aria-selected="false"
+              data-filter-category="hair-clips">
               Hair Clip · &#8377;39
             </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="hair-claws">
+            <button type="button" class="category-tab" role="tab" aria-selected="false"
+              data-filter-category="hair-claws">
               Hair Claws · &#8377;49
             </button>
             <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="bouquets">
               Flower Bouquet · &#8377;199
             </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="table-lamps">
+            <button type="button" class="category-tab" role="tab" aria-selected="false"
+              data-filter-category="table-lamps">
               Table Lamp · &#8377;299
             </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="pen-stands">
+            <button type="button" class="category-tab" role="tab" aria-selected="false"
+              data-filter-category="pen-stands">
               Pen Stand · &#8377;149
             </button>
             <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="teddies">
@@ -341,21 +309,20 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="keychain-handmade"
-                data-product-name="Handmade Pipe-Cleaner Keychains"
-                data-product-category="Key Chain"
-                data-product-price="39"
-                data-product-image="images/Key%20Chain.jpeg"
-                data-gift-type="Key Chain (₹39)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="keychain-handmade" data-product-name="Handmade Pipe-Cleaner Keychains"
+                data-product-category="Key Chain" data-product-price="39" data-product-image="images/Key%20Chain.jpeg"
+                data-gift-type="Key Chain (₹39)">
                 <div class="product-image-wrap">
-                  <img src="images/Key%20Chain.jpeg" alt="Handmade pink bow, daisy, cherry, teddy, and tulip keychains on gold keyrings" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Handmade Pipe-Cleaner Keychains" aria-pressed="false">
+                  <img src="images/Key%20Chain.jpeg"
+                    alt="Handmade pink bow, daisy, cherry, teddy, and tulip keychains on gold keyrings"
+                    loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Handmade Pipe-Cleaner Keychains"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -366,18 +333,22 @@
                   </div>
                   <h4 class="product-title">Handmade Floral &amp; Cute Keychains</h4>
                   <p class="product-desc">
-                    Pink pearl bow, white daisy, cherry, tulip aur mini heart-teddy designs gold keyring ke saath. Bag charm ya gifting ke liye perfect.
+                    Pink pearl bow, white daisy, cherry, tulip aur mini heart-teddy designs gold keyring ke saath. Bag
+                    charm ya gifting ke liye perfect.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Key Chain (₹39)" data-item-name="Handmade Floral & Cute Keychains (₹39)">
+                    <button type="button" class="card-order-link" data-select-gift="Key Chain (₹39)"
+                      data-item-name="Handmade Floral & Cute Keychains (₹39)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -400,21 +371,19 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="hair-clip-floral"
-                data-product-name="Handmade Floral & Bow Hair Clips"
-                data-product-category="Hair Clip"
-                data-product-price="39"
-                data-product-image="images/Hair%20Clip.jpeg"
-                data-gift-type="Hair Clip (₹39)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="hair-clip-floral" data-product-name="Handmade Floral & Bow Hair Clips"
+                data-product-category="Hair Clip" data-product-price="39" data-product-image="images/Hair%20Clip.jpeg"
+                data-gift-type="Hair Clip (₹39)">
                 <div class="product-image-wrap">
-                  <img src="images/Hair%20Clip.jpeg" alt="Handmade sunflower, tulip, rose, daisy, pink bow, and cherry hair clips" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Handmade Floral and Bow Hair Clips" aria-pressed="false">
+                  <img src="images/Hair%20Clip.jpeg"
+                    alt="Handmade sunflower, tulip, rose, daisy, pink bow, and cherry hair clips" loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Handmade Floral and Bow Hair Clips"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -425,18 +394,22 @@
                   </div>
                   <h4 class="product-title">Handmade Floral &amp; Bow Hair Clips</h4>
                   <p class="product-desc">
-                    Soft fuzzy alligator hair clips sunflower, red rose, tulip, daisy, pink bow aur cherry styles mein — daily wear aur return gifts ke liye adorable.
+                    Soft fuzzy alligator hair clips sunflower, red rose, tulip, daisy, pink bow aur cherry styles mein —
+                    daily wear aur return gifts ke liye adorable.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Hair Clip (₹39)" data-item-name="Handmade Floral & Bow Hair Clips (₹39)">
+                    <button type="button" class="card-order-link" data-select-gift="Hair Clip (₹39)"
+                      data-item-name="Handmade Floral & Bow Hair Clips (₹39)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -459,21 +432,19 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="hair-claw-pastel"
-                data-product-name="Floral & Pearl Hair Claws"
-                data-product-category="Hair Claws"
-                data-product-price="49"
-                data-product-image="images/Hair%20Claws.jpeg"
-                data-gift-type="Hair Claws (₹49)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="hair-claw-pastel" data-product-name="Floral & Pearl Hair Claws"
+                data-product-category="Hair Claws" data-product-price="49" data-product-image="images/Hair%20Claws.jpeg"
+                data-gift-type="Hair Claws (₹49)">
                 <div class="product-image-wrap">
-                  <img src="images/Hair%20Claws.jpeg" alt="Handmade floral, cherry, tulip, and pearl bow hair claw clips" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Floral and Pearl Hair Claws" aria-pressed="false">
+                  <img src="images/Hair%20Claws.jpeg"
+                    alt="Handmade floral, cherry, tulip, and pearl bow hair claw clips" loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Floral and Pearl Hair Claws"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -484,18 +455,22 @@
                   </div>
                   <h4 class="product-title">Floral &amp; Pearl Hair Claws</h4>
                   <p class="product-desc">
-                    Pastel lavender aur pink pearl bows, sunflower, daisy, cherry aur tulip garden hair claws — lightweight aur cute everyday styling ke liye.
+                    Pastel lavender aur pink pearl bows, sunflower, daisy, cherry aur tulip garden hair claws —
+                    lightweight aur cute everyday styling ke liye.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Hair Claws (₹49)" data-item-name="Floral & Pearl Hair Claws (₹49)">
+                    <button type="button" class="card-order-link" data-select-gift="Hair Claws (₹49)"
+                      data-item-name="Floral & Pearl Hair Claws (₹49)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -518,21 +493,20 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="bouquet-everlasting"
-                data-product-name="Everlasting Handmade Flower Bouquet"
-                data-product-category="Flower Bouquet"
-                data-product-price="199"
-                data-product-image="images/Flower%20bouquet.jpeg"
-                data-gift-type="Flower Bouquet (₹199)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="bouquet-everlasting" data-product-name="Everlasting Handmade Flower Bouquet"
+                data-product-category="Flower Bouquet" data-product-price="199"
+                data-product-image="images/Flower%20bouquet.jpeg" data-gift-type="Flower Bouquet (₹199)">
                 <div class="product-image-wrap">
-                  <img src="images/Flower%20bouquet.jpeg" alt="Everlasting handmade bouquet with sunflowers, red roses, pink tulips, and sage ribbon" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Everlasting Handmade Flower Bouquet" aria-pressed="false">
+                  <img src="images/Flower%20bouquet.jpeg"
+                    alt="Everlasting handmade bouquet with sunflowers, red roses, pink tulips, and sage ribbon"
+                    loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Everlasting Handmade Flower Bouquet"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -543,18 +517,22 @@
                   </div>
                   <h4 class="product-title">Everlasting Handmade Flower Bouquet</h4>
                   <p class="product-desc">
-                    Yellow sunflowers, red roses, pink tulips aur baby's breath ke saath sage-ivory wrap mein tayyar bouquet — aapke custom note tag ke saath.
+                    Yellow sunflowers, red roses, pink tulips aur baby's breath ke saath sage-ivory wrap mein tayyar
+                    bouquet — aapke custom note tag ke saath.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Flower Bouquet (₹199)" data-item-name="Everlasting Handmade Flower Bouquet (₹199)">
+                    <button type="button" class="card-order-link" data-select-gift="Flower Bouquet (₹199)"
+                      data-item-name="Everlasting Handmade Flower Bouquet (₹199)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -577,21 +555,19 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="table-lamp-floral"
-                data-product-name="Glowing Flower & Bow Table Lamp"
-                data-product-category="Table Lamp"
-                data-product-price="299"
-                data-product-image="images/Table%20lamp.jpeg"
-                data-gift-type="Table Lamp (₹299)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="table-lamp-floral" data-product-name="Glowing Flower & Bow Table Lamp"
+                data-product-category="Table Lamp" data-product-price="299"
+                data-product-image="images/Table%20lamp.jpeg" data-gift-type="Table Lamp (₹299)">
                 <div class="product-image-wrap">
-                  <img src="images/Table%20lamp.jpeg" alt="Handmade glowing tulip, sunflower, rose, daisy, and pink bow table lamps" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Glowing Flower and Bow Table Lamp" aria-pressed="false">
+                  <img src="images/Table%20lamp.jpeg"
+                    alt="Handmade glowing tulip, sunflower, rose, daisy, and pink bow table lamps" loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Glowing Flower and Bow Table Lamp"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -602,18 +578,22 @@
                   </div>
                   <h4 class="product-title">Glowing Flower &amp; Bow Table Lamp</h4>
                   <p class="product-desc">
-                    Daisy, tulip, sunflower, red rose aur pink bow designs mein warm glowing bedside table lamp — room decor aur birthday gifts ke liye best.
+                    Daisy, tulip, sunflower, red rose aur pink bow designs mein warm glowing bedside table lamp — room
+                    decor aur birthday gifts ke liye best.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Table Lamp (₹299)" data-item-name="Glowing Flower & Bow Table Lamp (₹299)">
+                    <button type="button" class="card-order-link" data-select-gift="Table Lamp (₹299)"
+                      data-item-name="Glowing Flower & Bow Table Lamp (₹299)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -636,21 +616,19 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="pen-stand-lotus"
-                data-product-name="Lotus Flower Desk Pen Stand"
-                data-product-category="Pen Stand"
-                data-product-price="149"
-                data-product-image="images/Pen%20Stand.jpeg"
-                data-gift-type="Pen Stand (₹149)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="pen-stand-lotus" data-product-name="Lotus Flower Desk Pen Stand"
+                data-product-category="Pen Stand" data-product-price="149" data-product-image="images/Pen%20Stand.jpeg"
+                data-gift-type="Pen Stand (₹149)">
                 <div class="product-image-wrap">
-                  <img src="images/Pen%20Stand.jpeg" alt="Handmade pink lotus flower desk pen stand with green leaves and lotus bud" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Lotus Flower Desk Pen Stand" aria-pressed="false">
+                  <img src="images/Pen%20Stand.jpeg"
+                    alt="Handmade pink lotus flower desk pen stand with green leaves and lotus bud" loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Lotus Flower Desk Pen Stand"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -661,18 +639,22 @@
                   </div>
                   <h4 class="product-title">Lotus Flower Desk Pen Stand</h4>
                   <p class="product-desc">
-                    Green lily-pad leaves aur blooming pink lotus petals se bana handmade pen holder — aapke study desk ko bright aur organized banane ke liye.
+                    Green lily-pad leaves aur blooming pink lotus petals se bana handmade pen holder — aapke study desk
+                    ko bright aur organized banane ke liye.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Pen Stand (₹149)" data-item-name="Lotus Flower Desk Pen Stand (₹149)">
+                    <button type="button" class="card-order-link" data-select-gift="Pen Stand (₹149)"
+                      data-item-name="Lotus Flower Desk Pen Stand (₹149)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -695,21 +677,19 @@
             </div>
 
             <div class="products-grid products-grid-1">
-              <article
-                class="product-card product-card-featured reveal"
-                style="--delay: 0ms;"
-                data-product-id="teddy-heart"
-                data-product-name="Heart-Holding Handmade Teddy"
-                data-product-category="Teddy"
-                data-product-price="49"
-                data-product-image="images/Teddy.jpeg"
-                data-gift-type="Teddy (₹49)"
-              >
+              <article class="product-card product-card-featured reveal" style="--delay: 0ms;"
+                data-product-id="teddy-heart" data-product-name="Heart-Holding Handmade Teddy"
+                data-product-category="Teddy" data-product-price="49" data-product-image="images/Teddy.jpeg"
+                data-gift-type="Teddy (₹49)">
                 <div class="product-image-wrap">
-                  <img src="images/Teddy.jpeg" alt="Handmade cream teddy bear with red pearl bow holding a red heart" loading="lazy" />
-                  <button type="button" class="like-btn" aria-label="Like Heart-Holding Handmade Teddy" aria-pressed="false">
+                  <img src="images/Teddy.jpeg" alt="Handmade cream teddy bear with red pearl bow holding a red heart"
+                    loading="lazy" />
+                  <button type="button" class="like-btn" aria-label="Like Heart-Holding Handmade Teddy"
+                    aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                 </div>
@@ -720,18 +700,22 @@
                   </div>
                   <h4 class="product-title">Heart-Holding Handmade Teddy</h4>
                   <p class="product-desc">
-                    Cute cream teddy bear red pearl bow aur heart ke saath — bouquet combo, birthday surprise ya pyaare return gift ke liye ideal.
+                    Cute cream teddy bear red pearl bow aur heart ke saath — bouquet combo, birthday surprise ya pyaare
+                    return gift ke liye ideal.
                   </p>
                   <div class="product-footer">
                     <button type="button" class="add-cart-btn">
-                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
-                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+                          stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                       <span class="add-cart-label">Add to cart</span>
                     </button>
-                    <button type="button" class="card-order-link" data-select-gift="Teddy (₹49)" data-item-name="Heart-Holding Handmade Teddy (₹49)">
+                    <button type="button" class="card-order-link" data-select-gift="Teddy (₹49)"
+                      data-item-name="Heart-Holding Handmade Teddy (₹49)">
                       <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
@@ -805,7 +789,9 @@
             <div class="about-details-panel">
               <h3 class="about-heading">Crafted by hand, made for someone special</h3>
               <p class="about-story">
-                Vallari Hastkala is a dedicated handmade gift studio where every keychain and everlasting flower bouquet is crafted by hand with patience and care. Each piece is customized to your chosen name, favourite colours, and special occasion so it feels truly personal.
+                Vallari Hastkala is a dedicated handmade gift studio where every keychain and everlasting flower bouquet
+                is crafted by hand with patience and care. Each piece is customized to your chosen name, favourite
+                colours, and special occasion so it feels truly personal.
               </p>
 
               <!-- Seller Details -->
@@ -821,12 +807,8 @@
                 <div class="seller-detail-item">
                   <dt>WhatsApp Order Desk</dt>
                   <dd>
-                    <a
-                      href="https://wa.me/916391409332"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="seller-link js-whatsapp-direct js-seller-phone"
-                    >
+                    <a href="https://wa.me/916391409332" target="_blank" rel="noopener noreferrer"
+                      class="seller-link js-whatsapp-direct js-seller-phone">
                       +91 63914 09332
                     </a>
                   </dd>
@@ -838,20 +820,12 @@
               </dl>
 
               <div class="about-actions">
-                <a
-                  href="https://wa.me/916391409332"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary btn-shine js-whatsapp-direct"
-                >
+                <a href="https://wa.me/916391409332" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-shine js-whatsapp-direct">
                   Chat with Seller
                 </a>
-                <a
-                  href="https://www.instagram.com/vallari_hastkala?avpt=NnNkY2licDM3azli"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary js-instagram-link"
-                >
+                <a href="https://www.instagram.com/vallari_hastkala?avpt=NnNkY2licDM3azli" target="_blank"
+                  rel="noopener noreferrer" class="btn btn-secondary js-instagram-link">
                   Follow on Instagram
                 </a>
               </div>
@@ -876,25 +850,13 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="customer-name">Your name <span class="required-mark">*</span></label>
-                  <input
-                    type="text"
-                    id="customer-name"
-                    name="name"
-                    placeholder="Aapka naam likhein"
-                    required
-                    autocomplete="name"
-                  />
+                  <input type="text" id="customer-name" name="name" placeholder="Aapka naam likhein" required
+                    autocomplete="name" />
                 </div>
 
                 <div class="form-group">
                   <label for="customer-phone">Phone number <span class="optional-mark">(optional)</span></label>
-                  <input
-                    type="tel"
-                    id="customer-phone"
-                    name="phone"
-                    placeholder="+91 98765 43210"
-                    autocomplete="tel"
-                  />
+                  <input type="tel" id="customer-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
                 </div>
               </div>
 
@@ -914,13 +876,8 @@
 
               <div class="form-group">
                 <label for="order-details">Details <span class="required-mark">*</span></label>
-                <textarea
-                  id="order-details"
-                  name="details"
-                  rows="4"
-                  placeholder="Name, colours, occasion, date needed..."
-                  required
-                ></textarea>
+                <textarea id="order-details" name="details" rows="4"
+                  placeholder="Name, colours, occasion, date needed..." required></textarea>
                 <p class="field-hint">
                   Batayein: kis naam/initial ke liye, kaunse rang chahiye, occasion aur kab tak chahiye.
                 </p>
@@ -931,7 +888,8 @@
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary btn-shine btn-full">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
+                    <path
+                      d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
                   </svg>
                   Send on WhatsApp
                 </button>
@@ -943,13 +901,8 @@
               <p class="preview-title">Aapka WhatsApp message taiyar hai:</p>
               <pre id="preview-text" class="preview-text"></pre>
               <div class="preview-actions">
-                <a
-                  id="open-whatsapp-link"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary btn-shine"
-                >
+                <a id="open-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-shine">
                   Open WhatsApp Chat
                 </a>
                 <button type="button" id="copy-message-btn" class="btn btn-secondary">
@@ -960,12 +913,8 @@
 
             <div class="direct-whatsapp-box">
               <span class="direct-whatsapp-text">Ya seedha baat karna chahte hain?</span>
-              <a
-                href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary js-whatsapp-direct"
-              >
+              <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
+                target="_blank" rel="noopener noreferrer" class="btn btn-secondary js-whatsapp-direct">
                 Chat on WhatsApp
               </a>
             </div>
@@ -983,25 +932,19 @@
         </div>
 
         <div class="footer-links">
-          <a
-            href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer-link js-whatsapp-direct"
-          >
+          <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
+            target="_blank" rel="noopener noreferrer" class="footer-link js-whatsapp-direct">
             <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
             </svg>
             Chat on WhatsApp
           </a>
 
-          <a
-            href="https://www.instagram.com/vallari_hastkala?avpt=NnNkY2licDM3azli"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer-link js-instagram-link"
-          >
-            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <a href="https://www.instagram.com/vallari_hastkala?avpt=NnNkY2licDM3azli" target="_blank"
+            rel="noopener noreferrer" class="footer-link js-instagram-link">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -1015,47 +958,28 @@
 
   <!-- Slide-over Cart & Liked Drawer -->
   <div id="bag-backdrop" class="bag-backdrop" hidden></div>
-  <aside
-    id="bag-drawer"
-    class="bag-drawer"
-    aria-label="Shopping cart and liked products"
-    aria-hidden="true"
-  >
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping cart and liked products" aria-hidden="true">
     <div class="bag-drawer-header">
       <div class="bag-tabs" role="tablist">
-        <button
-          type="button"
-          class="bag-tab is-active"
-          data-drawer-tab-btn="cart"
-          role="tab"
-          aria-selected="true"
-        >
+        <button type="button" class="bag-tab is-active" data-drawer-tab-btn="cart" role="tab" aria-selected="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="9" cy="20" r="1.5" />
             <circle cx="18" cy="20" r="1.5" />
-            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6"
+              stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>Cart (<span class="js-cart-count">0</span>)</span>
         </button>
-        <button
-          type="button"
-          class="bag-tab"
-          data-drawer-tab-btn="liked"
-          role="tab"
-          aria-selected="false"
-        >
+        <button type="button" class="bag-tab" data-drawer-tab-btn="liked" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z"
+              stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>Liked (<span class="js-like-count">0</span>)</span>
         </button>
       </div>
-      <button
-        type="button"
-        id="bag-close"
-        class="bag-close-btn"
-        aria-label="Close drawer"
-      >
+      <button type="button" id="bag-close" class="bag-close-btn" aria-label="Close drawer">
         &times;
       </button>
     </div>
@@ -1067,20 +991,11 @@
         <span>Estimated Total</span>
         <span id="bag-subtotal-val" class="bag-subtotal-val">&#8377;0</span>
       </div>
-      <a
-        id="bag-whatsapp-order"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary btn-shine btn-full"
-      >
+      <a id="bag-whatsapp-order" href="#" target="_blank" rel="noopener noreferrer"
+        class="btn btn-primary btn-shine btn-full">
         Order Cart on WhatsApp
       </a>
-      <button
-        type="button"
-        id="bag-fill-form"
-        class="btn btn-secondary btn-full"
-      >
+      <button type="button" id="bag-fill-form" class="btn btn-secondary btn-full">
         Fill in Custom Order Form
       </button>
     </div>
@@ -1090,19 +1005,17 @@
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
 
   <!-- Floating WhatsApp Button -->
-  <a
-    href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="floating-whatsapp js-whatsapp-direct"
-    aria-label="Chat on WhatsApp with Vallari Hastkala"
-  >
+  <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
+    target="_blank" rel="noopener noreferrer" class="floating-whatsapp js-whatsapp-direct"
+    aria-label="Chat on WhatsApp with Vallari Hastkala">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.32 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.57 13.99C16.32 13.86 15.11 13.27 14.88 13.18C14.65 13.1 14.49 13.06 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.28C13.4 14.44 13.25 14.47 13 14.34C12.75 14.22 11.96 13.96 11.01 13.11C10.28 12.46 9.78 11.65 9.64 11.4C9.5 11.15 9.63 11.02 9.75 10.9C9.86 10.79 10 10.61 10.12 10.47C10.24 10.33 10.29 10.22 10.37 10.05C10.45 9.89 10.41 9.74 10.35 9.62C10.29 9.49 9.79 8.28 9.58 7.78C9.38 7.3 9.18 7.36 9.02 7.35C8.88 7.35 8.71 7.35 8.55 7.35C8.38 7.35 8.11 7.41 7.89 7.66C7.66 7.91 7.02 8.51 7.02 9.72C7.02 10.93 7.9 12.1 8.03 12.27C8.15 12.43 9.77 14.92 12.24 15.99C12.83 16.24 13.29 16.39 13.65 16.51C14.24 16.7 14.78 16.67 15.2 16.61C15.67 16.54 16.65 16.02 16.86 15.44C17.07 14.87 17.07 14.38 17 14.28C16.94 14.17 16.82 14.11 16.57 13.99Z" />
     </svg>
     <span class="floating-whatsapp-label">WhatsApp</span>
   </a>
 
   <script src="script.js"></script>
 </body>
+
 </html>
