@@ -30,6 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('href', SITE_CONFIG.instagramUrl);
   });
 
+  document.querySelectorAll('.js-seller-phone').forEach((el) => {
+    const digits = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
+    if (digits.length >= 10) {
+      el.textContent = `+${digits.slice(0, digits.length - 10)} ${digits.slice(-10, -5)} ${digits.slice(-5)}`;
+    }
+  });
+
   // 2. Scroll Progress Bar
   const progressBar = document.getElementById('scroll-progress-bar');
   function updateScrollProgress() {
@@ -139,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Scroll-Spy for Side Navigation Section Links
   const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');
-  const trackedSections = ['top', 'products', 'how-ordering-works', 'custom-order']
+  const trackedSections = ['top', 'products', 'how-ordering-works', 'about', 'custom-order']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
