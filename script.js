@@ -25,7 +25,105 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('href', SITE_CONFIG.instagramUrl);
   });
 
-  // 2. Product card "Order this ->" quick-select buttons
+  // 2. Mobile Side Navigation Drawer Toggle
+  const sideNav = document.getElementById('side-nav');
+  const toggleBtn = document.getElementById('sidebar-toggle');
+  const closeBtn = document.getElementById('sidebar-close');
+  const backdrop = document.getElementById('sidebar-backdrop');
+
+  function openSidebar() {
+    if (!sideNav) return;
+    sideNav.classList.add('is-open');
+    if (backdrop) backdrop.hidden = false;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSidebar() {
+    if (!sideNav) return;
+    sideNav.classList.remove('is-open');
+    if (backdrop) backdrop.hidden = true;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
+  if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+  if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSidebar();
+  });
+
+  // Close drawer when clicking any navigation link on mobile
+  document.querySelectorAll('.side-link, .side-cta-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) closeSidebar();
+    });
+  });
+
+  // 3. Category Filtering (synced between Side Nav + Category Filter Tabs)
+  const categoryButtons = document.querySelectorAll('[data-filter-category]');
+  const categoryGroups = document.querySelectorAll('.category-group[data-category]');
+  const productsSection = document.getElementById('products');
+
+  function setCategoryFilter(category, shouldScroll = false) {
+    categoryButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-filter-category') === category;
+      btn.classList.toggle('is-active', isMatch);
+      if (btn.getAttribute('role') === 'tab') {
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      }
+    });
+
+    categoryGroups.forEach((group) => {
+      const groupCat = group.getAttribute('data-category');
+      const visible = category === 'all' || groupCat === category;
+      group.classList.toggle('is-hidden', !visible);
+    });
+
+    if (shouldScroll && productsSection) {
+      productsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosenCategory = btn.getAttribute('data-filter-category') || 'all';
+      const isSidebarBtn = btn.classList.contains('side-cat-btn');
+      setCategoryFilter(chosenCategory, isSidebarBtn);
+      if (isSidebarBtn && window.innerWidth <= 900) {
+        closeSidebar();
+      }
+    });
+  });
+
+  // 4. Scroll-Spy for Side Navigation Section Links
+  const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');
+  const trackedSections = ['top', 'products', 'how-ordering-works', 'custom-order']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && trackedSections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            sectionLinks.forEach((link) => {
+              link.classList.toggle(
+                'is-active',
+                link.getAttribute('data-section-link') === activeId
+              );
+            });
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+    );
+
+    trackedSections.forEach((sec) => observer.observe(sec));
+  }
+
+  // 5. Product card "Order this ->" quick-select buttons
   const giftSelect = document.getElementById('gift-type');
   const orderSection = document.getElementById('custom-order');
   const detailsField = document.getElementById('order-details');
@@ -33,8 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-select-gift]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const selectedGift = btn.getAttribute('data-select-gift');
+      const itemName = btn.getAttribute('data-item-name');
+
       if (giftSelect && selectedGift) {
         giftSelect.value = selectedGift;
+      }
+      if (detailsField && itemName && !detailsField.value.trim()) {
+        detailsField.value = `Interested in: ${itemName}\n`;
       }
       if (orderSection) {
         orderSection.scrollIntoView({ behavior: 'smooth' });
@@ -45,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Custom order form submission -> Formatted WhatsApp message
+  // 6. Custom order form submission -> Formatted WhatsApp message
   const orderForm = document.getElementById('custom-order-form');
   const errorBox = document.getElementById('form-error');
   const previewBox = document.getElementById('order-preview');
@@ -104,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
-  // 4. Copy message helper
+  // 7. Copy message helper
   if (copyMessageBtn) {
     copyMessageBtn.addEventListener('click', async () => {
       const textToCopy = previewText.textContent;
