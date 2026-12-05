@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. Category Filtering with Smooth Motion
   const categoryButtons = document.querySelectorAll('[data-filter-category]');
-  const categoryGroups = document.querySelectorAll('.category-group[data-category]');
+  const filterableCards = document.querySelectorAll('.product-card[data-category]');
   const productsSection = document.getElementById('products');
 
   function setCategoryFilter(category, shouldScroll = false) {
@@ -115,16 +115,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    categoryGroups.forEach((group) => {
-      const groupCat = group.getAttribute('data-category');
-      const visible = category === 'all' || groupCat === category;
-      group.classList.toggle('is-hidden', !visible);
+    filterableCards.forEach((card) => {
+      const cardCat = card.getAttribute('data-category');
+      const visible = category === 'all' || cardCat === category;
+      card.classList.toggle('is-hidden', !visible);
 
       if (visible) {
-        group.classList.remove('is-switching');
-        void group.offsetWidth;
-        group.classList.add('is-switching');
-        group.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        card.classList.remove('is-switching');
+        void card.offsetWidth;
+        card.classList.add('is-switching');
+        card.classList.add('is-visible');
       }
     });
 
