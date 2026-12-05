@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Vallari Hastkala — Auto-Commit & Auto-Push Watcher
   Watches this folder for saved changes and automatically commits + pushes to GitHub (origin/main).
