@@ -101,32 +101,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Category Filtering with Smooth Motion
+  // 5. Category Filtering & Item Selector with Smooth Motion
   const categoryButtons = document.querySelectorAll('[data-filter-category]');
   const filterableCards = document.querySelectorAll('.product-card[data-category]');
   const productsSection = document.getElementById('products');
+  const categorySelect = document.getElementById('product-category-select');
+  const resetCategoryBtn = document.getElementById('reset-category-btn');
+  const statusTextEl = document.getElementById('products-status-text');
+
+  const categoryLabels = {
+    all: 'All items',
+    keychains: 'Key Chain',
+    'hair-clips': 'Hair Clip',
+    'hair-claws': 'Hair Claws',
+    bouquets: 'Flower Bouquet',
+    'table-lamps': 'Table Lamp',
+    'pen-stands': 'Pen Stand',
+    teddies: 'Teddy',
+  };
 
   function setCategoryFilter(category, shouldScroll = false) {
     categoryButtons.forEach((btn) => {
       const isMatch = btn.getAttribute('data-filter-category') === category;
       btn.classList.toggle('is-active', isMatch);
-      if (btn.getAttribute('role') === 'tab') {
-        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-      }
     });
 
+    if (categorySelect && categorySelect.value !== category) {
+      categorySelect.value = category;
+    }
+
+    if (resetCategoryBtn) {
+      resetCategoryBtn.hidden = category === 'all';
+    }
+
+    let visibleCount = 0;
     filterableCards.forEach((card) => {
       const cardCat = card.getAttribute('data-category');
       const visible = category === 'all' || cardCat === category;
       card.classList.toggle('is-hidden', !visible);
 
       if (visible) {
+        visibleCount += 1;
         card.classList.remove('is-switching');
         void card.offsetWidth;
         card.classList.add('is-switching');
         card.classList.add('is-visible');
       }
     });
+
+    if (statusTextEl) {
+      if (category === 'all') {
+        statusTextEl.textContent = `Showing all ${visibleCount} handmade items`;
+      } else {
+        const label = categoryLabels[category] || category;
+        statusTextEl.textContent = `Showing: ${label}`;
+      }
+    }
 
     if (shouldScroll && productsSection) {
       productsSection.scrollIntoView({ behavior: 'smooth' });
@@ -143,6 +173,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  if (categorySelect) {
+    categorySelect.addEventListener('change', () => {
+      setCategoryFilter(categorySelect.value, false);
+    });
+  }
+
+  if (resetCategoryBtn) {
+    resetCategoryBtn.addEventListener('click', () => {
+      setCategoryFilter('all', false);
+    });
+  }
 
   // 6. Scroll-Spy for Side Navigation Section Links
   const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');

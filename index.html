@@ -142,35 +142,35 @@
         <div class="side-category-list" role="group" aria-label="Filter products by category">
           <button type="button" class="side-cat-btn is-active" data-filter-category="all">
             <span>All products</span>
-            <span class="cat-count">7</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="keychains">
             <span>Key Chain</span>
-            <span class="cat-count">&#8377;39</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="hair-clips">
             <span>Hair Clip</span>
-            <span class="cat-count">&#8377;39</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="hair-claws">
             <span>Hair Claws</span>
-            <span class="cat-count">&#8377;49</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="bouquets">
             <span>Flower Bouquet</span>
-            <span class="cat-count">&#8377;199</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="table-lamps">
             <span>Table Lamp</span>
-            <span class="cat-count">&#8377;299</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="pen-stands">
             <span>Pen Stand</span>
-            <span class="cat-count">&#8377;149</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="side-cat-btn" data-filter-category="teddies">
             <span>Teddy</span>
-            <span class="cat-count">&#8377;49</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </button>
         </div>
       </div>
@@ -262,38 +262,25 @@
             </p>
           </div>
 
-          <!-- Category Filter Tabs -->
-          <div class="category-tabs reveal" role="tablist" aria-label="Product categories">
-            <button type="button" class="category-tab is-active" role="tab" aria-selected="true"
-              data-filter-category="all">
-              All (7)
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false"
-              data-filter-category="keychains">
-              Key Chain · &#8377;39
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false"
-              data-filter-category="hair-clips">
-              Hair Clip · &#8377;39
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false"
-              data-filter-category="hair-claws">
-              Hair Claws · &#8377;49
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="bouquets">
-              Flower Bouquet · &#8377;199
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false"
-              data-filter-category="table-lamps">
-              Table Lamp · &#8377;299
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false"
-              data-filter-category="pen-stands">
-              Pen Stand · &#8377;149
-            </button>
-            <button type="button" class="category-tab" role="tab" aria-selected="false" data-filter-category="teddies">
-              Teddy · &#8377;49
-            </button>
+          <!-- Clean Item Selector Bar -->
+          <div class="products-toolbar reveal">
+            <p class="toolbar-status" id="products-status-text">Showing all 7 handmade items</p>
+            <div class="toolbar-select-wrap">
+              <label for="product-category-select" class="toolbar-label">Select item:</label>
+              <select id="product-category-select" class="toolbar-select" aria-label="Select product item">
+                <option value="all">All items (7)</option>
+                <option value="keychains">Key Chain</option>
+                <option value="hair-clips">Hair Clip</option>
+                <option value="hair-claws">Hair Claws</option>
+                <option value="bouquets">Flower Bouquet</option>
+                <option value="table-lamps">Table Lamp</option>
+                <option value="pen-stands">Pen Stand</option>
+                <option value="teddies">Teddy</option>
+              </select>
+              <button type="button" id="reset-category-btn" class="toolbar-reset-btn" hidden>
+                Show all
+              </button>
+            </div>
           </div>
 
           <!-- Compact Product Cards Grid (All 7 Categories) -->
