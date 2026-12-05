@@ -1,5 +1,5 @@
 /* =========================================================
-   Vallari Hastkala — Site Configuration & Motion Interactions
+   Vallari Hastkala — Site Configuration, Cart, Likes & Motion
    =========================================================
    Apna WhatsApp number aur Instagram handle yahan update karein:
    (Country code ke saath bina + ke, jaise "919876543210")
@@ -9,6 +9,11 @@ const SITE_CONFIG = {
   instagramUrl: 'https://instagram.com/vallarihastkala',
   defaultGreeting:
     'Hi Vallari Hastkala, I would like to enquire about a custom handmade order.',
+};
+
+const STORAGE_KEYS = {
+  cart: 'vallari_cart_v1',
+  likes: 'vallari_likes_v1',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -82,10 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
   if (backdrop) backdrop.addEventListener('click', closeSidebar);
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSidebar();
-  });
-
   // Close drawer when clicking any navigation link on mobile
   document.querySelectorAll('.side-link, .side-cta-btn').forEach((link) => {
     link.addEventListener('click', () => {
@@ -93,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Category Filtering with Smooth Motion (synced between Side Nav + Category Filter Tabs)
+  // 5. Category Filtering with Smooth Motion
   const categoryButtons = document.querySelectorAll('[data-filter-category]');
   const categoryGroups = document.querySelectorAll('.category-group[data-category]');
   const productsSection = document.getElementById('products');
@@ -114,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (visible) {
         group.classList.remove('is-switching');
-        // Force reflow to replay category switch motion cleanly
         void group.offsetWidth;
         group.classList.add('is-switching');
         group.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
@@ -164,40 +164,419 @@ document.addEventListener('DOMContentLoaded', () => {
     trackedSections.forEach((sec) => observer.observe(sec));
   }
 
-  // 7. Product card "Order this ->" quick-select buttons + highlight pulse
+  // 7. Like & Add to Cart System
+  const productCards = Array.from(document.querySelectorAll('.product-card[data-product-id]'));
+  const catalogMap = new Map();
+
+  productCards.forEach((card) => {
+    const id = card.getAttribute('data-product-id');
+    if (!id) return;
+    catalogMap.set(id, {
+      id,
+      name: card.getAttribute('data-product-name') || 'Handmade Item',
+      category: card.getAttribute('data-product-category') || 'Craft',
+      image: card.getAttribute('data-product-image') || '',
+      giftType: card.getAttribute('data-gift-type') || 'Something else',
+    });
+  });
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota errors gracefully
+    }
+  }
+
+  let cartItems = loadJson(STORAGE_KEYS.cart, []); // [{ id, qty }]
+  let likedIds = loadJson(STORAGE_KEYS.likes, []); // [id, ...]
+
+  const toastBanner = document.getElementById('toast-banner');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastBanner) return;
+    toastBanner.textContent = message;
+    toastBanner.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastBanner.hidden = true;
+    }, 2200);
+  }
+
+  function bumpBadges(selector) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('is-bumped');
+      void el.offsetWidth;
+      el.classList.add('is-bumped');
+    });
+  }
+
+  function syncCardsAndBadges() {
+    const totalCartQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+    const totalLikes = likedIds.length;
+
+    document.querySelectorAll('.js-cart-count').forEach((el) => {
+      el.textContent = String(totalCartQty);
+    });
+    document.querySelectorAll('.js-like-count').forEach((el) => {
+      el.textContent = String(totalLikes);
+    });
+
+    productCards.forEach((card) => {
+      const id = card.getAttribute('data-product-id');
+      const likeBtn = card.querySelector('.like-btn');
+      const cartBtn = card.querySelector('.add-cart-btn');
+      const cartLabel = card.querySelector('.add-cart-label');
+
+      const isLiked = likedIds.includes(id);
+      if (likeBtn) {
+        likeBtn.classList.toggle('is-liked', isLiked);
+        likeBtn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+      }
+
+      const cartEntry = cartItems.find((c) => c.id === id);
+      if (cartBtn && cartLabel) {
+        cartBtn.classList.toggle('is-in-cart', Boolean(cartEntry));
+        cartLabel.textContent = cartEntry ? `In cart (${cartEntry.qty})` : 'Add to cart';
+      }
+    });
+  }
+
+  // Card Like & Add-to-Cart event handlers
+  productCards.forEach((card) => {
+    const id = card.getAttribute('data-product-id');
+    const item = catalogMap.get(id);
+    if (!item) return;
+
+    const likeBtn = card.querySelector('.like-btn');
+    const cartBtn = card.querySelector('.add-cart-btn');
+
+    if (likeBtn) {
+      likeBtn.addEventListener('click', () => {
+        if (likedIds.includes(id)) {
+          likedIds = likedIds.filter((likedId) => likedId !== id);
+          showToast(`Removed ${item.name} from liked`);
+        } else {
+          likedIds.push(id);
+          showToast(`Liked ${item.name}`);
+        }
+        saveJson(STORAGE_KEYS.likes, likedIds);
+        syncCardsAndBadges();
+        bumpBadges('.js-like-count');
+        if (bagDrawer && bagDrawer.classList.contains('is-open')) renderDrawer();
+      });
+    }
+
+    if (cartBtn) {
+      cartBtn.addEventListener('click', () => {
+        const existing = cartItems.find((c) => c.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cartItems.push({ id, qty: 1 });
+        }
+        saveJson(STORAGE_KEYS.cart, cartItems);
+        syncCardsAndBadges();
+        bumpBadges('.js-cart-count');
+        showToast(`Added ${item.name} to cart`);
+        if (bagDrawer && bagDrawer.classList.contains('is-open')) renderDrawer();
+      });
+    }
+  });
+
+  // 8. Slide-over Cart & Liked Drawer
+  const bagDrawer = document.getElementById('bag-drawer');
+  const bagBackdrop = document.getElementById('bag-backdrop');
+  const bagCloseBtn = document.getElementById('bag-close');
+  const bagBody = document.getElementById('bag-body');
+  const bagFooter = document.getElementById('bag-footer');
+  const bagWhatsappBtn = document.getElementById('bag-whatsapp-order');
+  const bagFillFormBtn = document.getElementById('bag-fill-form');
+  const drawerTabBtns = document.querySelectorAll('[data-drawer-tab-btn]');
+  let activeDrawerTab = 'cart';
+
+  function buildCartSummaryText() {
+    const lines = cartItems
+      .map((entry, index) => {
+        const product = catalogMap.get(entry.id);
+        return product ? `${index + 1}. ${product.name} (Qty: ${entry.qty})` : null;
+      })
+      .filter(Boolean);
+    return lines.join('\n');
+  }
+
+  function renderDrawer() {
+    if (!bagBody || !bagFooter) return;
+
+    drawerTabBtns.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-drawer-tab-btn') === activeDrawerTab;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    bagBody.innerHTML = '';
+
+    if (activeDrawerTab === 'cart') {
+      const validCart = cartItems.filter((c) => catalogMap.has(c.id));
+      if (validCart.length === 0) {
+        bagFooter.hidden = true;
+        bagBody.innerHTML = `
+          <div class="bag-empty">
+            <div class="bag-empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="9" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" />
+                <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p class="bag-empty-title">Your cart is empty</p>
+            <p>Kisi bhi product par "Add to cart" dabayein aur apna custom order banayein.</p>
+          </div>
+        `;
+        return;
+      }
+
+      validCart.forEach((entry) => {
+        const product = catalogMap.get(entry.id);
+        const cardEl = document.createElement('div');
+        cardEl.className = 'bag-item-card';
+        cardEl.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="bag-item-thumb" />
+          <div class="bag-item-info">
+            <div>
+              <span class="bag-item-cat">${product.category}</span>
+              <p class="bag-item-name">${product.name}</p>
+            </div>
+            <div class="bag-item-controls">
+              <div class="qty-control">
+                <button type="button" class="qty-btn" data-qty-action="dec" data-id="${product.id}" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-val">${entry.qty}</span>
+                <button type="button" class="qty-btn" data-qty-action="inc" data-id="${product.id}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="bag-remove-btn" data-remove-cart="${product.id}">Remove</button>
+            </div>
+          </div>
+        `;
+        bagBody.appendChild(cardEl);
+      });
+
+      const cartSummary = buildCartSummaryText();
+      const whatsappMsg = `Namaste Vallari Hastkala!\nMain in items ke baare mein order/price jaanna chahta/chahti hoon:\n\n${cartSummary}`;
+      if (bagWhatsappBtn) {
+        bagWhatsappBtn.setAttribute(
+          'href',
+          `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(whatsappMsg)}`
+        );
+      }
+      bagFooter.hidden = false;
+    } else {
+      bagFooter.hidden = true;
+      const validLikes = likedIds.filter((id) => catalogMap.has(id));
+      if (validLikes.length === 0) {
+        bagBody.innerHTML = `
+          <div class="bag-empty">
+            <div class="bag-empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p class="bag-empty-title">No liked items yet</p>
+            <p>Product photo ke dil (heart) icon par click karke apni pasand save karein.</p>
+          </div>
+        `;
+        return;
+      }
+
+      validLikes.forEach((id) => {
+        const product = catalogMap.get(id);
+        const cardEl = document.createElement('div');
+        cardEl.className = 'bag-item-card';
+        cardEl.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="bag-item-thumb" />
+          <div class="bag-item-info">
+            <div>
+              <span class="bag-item-cat">${product.category}</span>
+              <p class="bag-item-name">${product.name}</p>
+            </div>
+            <div class="bag-item-controls">
+              <button type="button" class="bag-move-btn" data-move-to-cart="${product.id}">+ Add to cart</button>
+              <button type="button" class="bag-remove-btn" data-remove-like="${product.id}">Unlike</button>
+            </div>
+          </div>
+        `;
+        bagBody.appendChild(cardEl);
+      });
+    }
+  }
+
+  function openBagDrawer(tab = 'cart') {
+    activeDrawerTab = tab;
+    renderDrawer();
+    if (bagDrawer) {
+      bagDrawer.classList.add('is-open');
+      bagDrawer.setAttribute('aria-hidden', 'false');
+    }
+    if (bagBackdrop) bagBackdrop.hidden = false;
+    closeSidebar();
+  }
+
+  function closeBagDrawer() {
+    if (bagDrawer) {
+      bagDrawer.classList.remove('is-open');
+      bagDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (bagBackdrop) bagBackdrop.hidden = true;
+  }
+
+  document.querySelectorAll('.js-open-drawer').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-drawer-tab') || 'cart';
+      openBagDrawer(tab);
+    });
+  });
+
+  drawerTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDrawerTab = btn.getAttribute('data-drawer-tab-btn') || 'cart';
+      renderDrawer();
+    });
+  });
+
+  if (bagCloseBtn) bagCloseBtn.addEventListener('click', closeBagDrawer);
+  if (bagBackdrop) bagBackdrop.addEventListener('click', closeBagDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSidebar();
+      closeBagDrawer();
+    }
+  });
+
+  if (bagBody) {
+    bagBody.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+
+      const qtyBtn = target.closest('[data-qty-action]');
+      if (qtyBtn) {
+        const id = qtyBtn.getAttribute('data-id');
+        const action = qtyBtn.getAttribute('data-qty-action');
+        const entry = cartItems.find((c) => c.id === id);
+        if (!entry) return;
+        if (action === 'inc') entry.qty += 1;
+        if (action === 'dec') {
+          entry.qty -= 1;
+          if (entry.qty <= 0) cartItems = cartItems.filter((c) => c.id !== id);
+        }
+        saveJson(STORAGE_KEYS.cart, cartItems);
+        syncCardsAndBadges();
+        renderDrawer();
+        return;
+      }
+
+      const removeCartBtn = target.closest('[data-remove-cart]');
+      if (removeCartBtn) {
+        const id = removeCartBtn.getAttribute('data-remove-cart');
+        cartItems = cartItems.filter((c) => c.id !== id);
+        saveJson(STORAGE_KEYS.cart, cartItems);
+        syncCardsAndBadges();
+        renderDrawer();
+        return;
+      }
+
+      const moveBtn = target.closest('[data-move-to-cart]');
+      if (moveBtn) {
+        const id = moveBtn.getAttribute('data-move-to-cart');
+        const existing = cartItems.find((c) => c.id === id);
+        if (existing) existing.qty += 1;
+        else cartItems.push({ id, qty: 1 });
+        saveJson(STORAGE_KEYS.cart, cartItems);
+        syncCardsAndBadges();
+        bumpBadges('.js-cart-count');
+        showToast('Moved to cart');
+        activeDrawerTab = 'cart';
+        renderDrawer();
+        return;
+      }
+
+      const unlikeBtn = target.closest('[data-remove-like]');
+      if (unlikeBtn) {
+        const id = unlikeBtn.getAttribute('data-remove-like');
+        likedIds = likedIds.filter((likedId) => likedId !== id);
+        saveJson(STORAGE_KEYS.likes, likedIds);
+        syncCardsAndBadges();
+        renderDrawer();
+      }
+    });
+  }
+
+  // Initial sync of cards & badges on load
+  syncCardsAndBadges();
+
+  // 9. Product card "Order ->" & Cart -> Custom Order Form integration
   const giftSelect = document.getElementById('gift-type');
   const orderSection = document.getElementById('custom-order');
   const orderCard = document.querySelector('.order-card');
   const detailsField = document.getElementById('order-details');
 
+  function focusOrderForm(giftType, detailsText) {
+    if (giftSelect && giftType) {
+      giftSelect.value = giftType;
+    }
+    if (detailsField && detailsText) {
+      detailsField.value = detailsText;
+    }
+    if (orderSection) {
+      orderSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (orderCard) {
+      orderCard.classList.add('is-highlighted');
+      setTimeout(() => orderCard.classList.remove('is-highlighted'), 1200);
+    }
+    if (detailsField) {
+      setTimeout(() => detailsField.focus({ preventScroll: true }), 450);
+    }
+  }
+
+  if (bagFillFormBtn) {
+    bagFillFormBtn.addEventListener('click', () => {
+      const summary = buildCartSummaryText();
+      closeBagDrawer();
+      const firstItem = cartItems.length > 0 ? catalogMap.get(cartItems[0].id) : null;
+      const selectValue =
+        cartItems.length > 1
+          ? 'Keychain + bouquet combo'
+          : firstItem
+          ? firstItem.giftType
+          : 'Something else';
+      focusOrderForm(selectValue, `Cart Items:\n${summary}\n\nColours / Name / Occasion: `);
+    });
+  }
+
   document.querySelectorAll('[data-select-gift]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const selectedGift = btn.getAttribute('data-select-gift');
       const itemName = btn.getAttribute('data-item-name');
-
-      if (giftSelect && selectedGift) {
-        giftSelect.value = selectedGift;
-      }
-      if (detailsField && itemName) {
-        const currentText = detailsField.value.trim();
-        if (!currentText || currentText.startsWith('Interested in:')) {
-          detailsField.value = `Interested in: ${itemName}\n`;
-        }
-      }
-      if (orderSection) {
-        orderSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      if (orderCard) {
-        orderCard.classList.add('is-highlighted');
-        setTimeout(() => orderCard.classList.remove('is-highlighted'), 1200);
-      }
-      if (detailsField) {
-        setTimeout(() => detailsField.focus({ preventScroll: true }), 450);
-      }
+      const currentText = detailsField ? detailsField.value.trim() : '';
+      const nextText =
+        !currentText || currentText.startsWith('Interested in:')
+          ? `Interested in: ${itemName}\n`
+          : null;
+      focusOrderForm(selectedGift, nextText);
     });
   });
 
-  // 8. Custom order form submission -> Formatted WhatsApp message
+  // 10. Custom order form submission -> Formatted WhatsApp message
   const orderForm = document.getElementById('custom-order-form');
   const errorBox = document.getElementById('form-error');
   const previewBox = document.getElementById('order-preview');
@@ -256,7 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
-  // 9. Copy message helper
+  // 11. Copy message helper
   if (copyMessageBtn) {
     copyMessageBtn.addEventListener('click', async () => {
       const textToCopy = previewText.textContent;

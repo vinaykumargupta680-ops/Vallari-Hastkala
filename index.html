@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vallari Hastkala — Handmade Keychains &amp; Flower Bouquets</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <meta
     name="description"
     content="Vallari Hastkala mein har handmade keychain aur flower bouquet aapke naam, rang aur kahani ke hisaab se bante hain. Custom order karein WhatsApp par."
@@ -28,33 +30,53 @@
   <!-- Mobile Top Header (shown on tablets/phones when sidebar collapses into a drawer) -->
   <header class="mobile-header">
     <a href="#top" class="brand-logo" aria-label="Vallari Hastkala Home">
-      <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path
-          d="M14 24C14 17 14 11 19 6M14 18C10 17 7 14 7 10C10.5 10 13 12.5 14 16ZM14 13C17.5 12 21 9.5 21 5.5C17.5 5.5 15 8 14 11.5Z"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <img src="assets/logo-mark.png" alt="" class="brand-mark-img" width="30" height="30" />
       <span>Vallari Hastkala</span>
     </a>
 
-    <button
-      type="button"
-      id="sidebar-toggle"
-      class="menu-toggle-btn"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="side-nav"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round" />
-        <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
-        <line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round" />
-      </svg>
-      <span>Menu</span>
-    </button>
+    <div class="mobile-header-actions">
+      <button
+        type="button"
+        class="icon-pill-btn js-open-drawer"
+        data-drawer-tab="liked"
+        aria-label="View liked products"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="icon-pill-badge js-like-count">0</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill-btn js-open-drawer"
+        data-drawer-tab="cart"
+        aria-label="View shopping cart"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="18" cy="20" r="1.5" />
+          <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="icon-pill-badge js-cart-count">0</span>
+      </button>
+
+      <button
+        type="button"
+        id="sidebar-toggle"
+        class="menu-toggle-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="side-nav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round" />
+          <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
+          <line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </header>
 
   <!-- Backdrop overlay for mobile drawer -->
@@ -64,17 +86,12 @@
   <aside id="side-nav" class="side-nav" aria-label="Sidebar navigation">
     <div class="side-nav-top">
       <div class="side-brand-row">
-        <a href="#top" class="brand-logo">
-          <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path
-              d="M14 24C14 17 14 11 19 6M14 18C10 17 7 14 7 10C10.5 10 13 12.5 14 16ZM14 13C17.5 12 21 9.5 21 5.5C17.5 5.5 15 8 14 11.5Z"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>Vallari Hastkala</span>
+        <a href="#top" class="side-logo-link" aria-label="Vallari Hastkala Home">
+          <img
+            src="assets/logo.png"
+            alt="Vallari Hastkala"
+            class="side-logo-img"
+          />
         </a>
         <button
           type="button"
@@ -86,6 +103,36 @@
         </button>
       </div>
       <p class="side-brand-sub">Handmade with care · India</p>
+
+      <div class="side-quick-bar">
+        <button
+          type="button"
+          class="side-quick-btn js-open-drawer"
+          data-drawer-tab="liked"
+          aria-label="Open liked items"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Liked</span>
+          <span class="side-quick-badge js-like-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="side-quick-btn js-open-drawer"
+          data-drawer-tab="cart"
+          aria-label="Open shopping cart"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Cart</span>
+          <span class="side-quick-badge js-cart-count">0</span>
+        </button>
+      </div>
     </div>
 
     <div class="side-nav-scroll">
@@ -288,62 +335,114 @@
             </div>
 
             <div class="products-grid">
-              <article class="product-card reveal" style="--delay: 0ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 0ms;"
+                data-product-id="keychain-initial"
+                data-product-name="Initial & Macrame Keychains"
+                data-product-category="Handmade Keychains"
+                data-product-image="assets/product-keychains.jpg"
+                data-gift-type="Handmade keychain"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/product-keychains.jpg"
                     alt="Initial and macrame handmade keychains on ceramic tray"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Initial and Macrame Keychains"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Handmade Keychains</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Initial &amp; Macrame Keychains</h4>
                   <p class="product-desc">
                     Naam, initial charm ya braided macrame aur wooden beads ke saath custom design.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Handmade keychain"
                       data-item-name="Initial & Macrame Keychain"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
               </article>
 
-              <article class="product-card reveal" style="--delay: 90ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 90ms;"
+                data-product-id="keychain-botanical"
+                data-product-name="Botanical Pressed-Flower Keychain"
+                data-product-category="Handmade Keychains"
+                data-product-image="assets/keychain-botanical.jpg"
+                data-gift-type="Handmade keychain"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/keychain-botanical.jpg"
                     alt="Pressed flower botanical clear resin keychain"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Botanical Pressed-Flower Keychain"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Handmade Keychains</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Botanical Pressed-Flower Keychain</h4>
                   <p class="product-desc">
                     Asli sookhe phool aur sage pattiyon ke saath clear resin charm, gold keyring mein.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Handmade keychain"
                       data-item-name="Botanical Pressed-Flower Keychain"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
@@ -365,93 +464,171 @@
             </div>
 
             <div class="products-grid">
-              <article class="product-card reveal" style="--delay: 0ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 0ms;"
+                data-product-id="bouquet-crochet"
+                data-product-name="Everlasting Crochet Bouquet"
+                data-product-category="Flower Bouquets"
+                data-product-image="assets/product-bouquets.jpg"
+                data-gift-type="Flower bouquet"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/product-bouquets.jpg"
                     alt="Everlasting handmade crochet flower bouquet in ivory and sage"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Everlasting Crochet Bouquet"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Flower Bouquets</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Everlasting Crochet Bouquet</h4>
                   <p class="product-desc">
                     Haath se bune crochet phool aur sage pattiyan, jo hamesha taaza aur yaadgaar rahein.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Flower bouquet"
                       data-item-name="Everlasting Crochet Bouquet"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
               </article>
 
-              <article class="product-card reveal" style="--delay: 90ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 90ms;"
+                data-product-id="bouquet-satin"
+                data-product-name="Satin Ribbon Rose Bouquet"
+                data-product-category="Flower Bouquets"
+                data-product-image="assets/bouquet-satin.jpg"
+                data-gift-type="Flower bouquet"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/bouquet-satin.jpg"
                     alt="Ivory and sage satin ribbon rose bouquet"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Satin Ribbon Rose Bouquet"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Flower Bouquets</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Satin Ribbon Rose Bouquet</h4>
                   <p class="product-desc">
                     Ivory, cream aur sage satin roses — anniversary, farewell ya special surprise ke liye.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Flower bouquet"
                       data-item-name="Satin Ribbon Rose Bouquet"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
               </article>
 
-              <article class="product-card reveal" style="--delay: 180ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 180ms;"
+                data-product-id="bouquet-mini"
+                data-product-name="Mini Keepsake Bouquet"
+                data-product-category="Flower Bouquets"
+                data-product-image="assets/bouquet-mini.jpg"
+                data-gift-type="Flower bouquet"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/bouquet-mini.jpg"
                     alt="Mini handmade crochet flower bouquet in kraft wrap"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Mini Keepsake Bouquet"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Flower Bouquets</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Mini Keepsake Bouquet</h4>
                   <p class="product-desc">
                     Cute compact bouquet — thank-you gift, teacher appreciation ya desk corner ke liye.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Flower bouquet"
                       data-item-name="Mini Keepsake Bouquet"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
@@ -473,62 +650,114 @@
             </div>
 
             <div class="products-grid">
-              <article class="product-card reveal" style="--delay: 0ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 0ms;"
+                data-product-id="combo-classic"
+                data-product-name="Keychain + Bouquet Combo"
+                data-product-category="Made Just For You"
+                data-product-image="assets/product-custom.jpg"
+                data-gift-type="Keychain + bouquet combo"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/product-custom.jpg"
                     alt="Custom gift combo with handmade bouquet, keychain, and gift tag"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Keychain and Bouquet Combo"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Made Just For You</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Keychain + Bouquet Combo</h4>
                   <p class="product-desc">
                     Matching flower bouquet aur personalized keychain ek saath kraft tag ke saath.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Keychain + bouquet combo"
                       data-item-name="Keychain + Bouquet Combo"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
               </article>
 
-              <article class="product-card reveal" style="--delay: 90ms;">
+              <article
+                class="product-card reveal"
+                style="--delay: 90ms;"
+                data-product-id="combo-hamper"
+                data-product-name="Custom Occasion Gift Hamper"
+                data-product-category="Made Just For You"
+                data-product-image="assets/combo-hamper.jpg"
+                data-gift-type="Something else"
+              >
                 <div class="product-image-wrap">
                   <img
                     src="assets/combo-hamper.jpg"
                     alt="Custom handmade gift hamper box with bouquet, wooden keychain, and note card"
                     loading="lazy"
                   />
+                  <button
+                    type="button"
+                    class="like-btn"
+                    aria-label="Like Custom Occasion Gift Hamper"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-body">
                   <div class="product-meta">
                     <span class="product-tag">Made Just For You</span>
+                    <span class="price-note">Price WhatsApp par</span>
                   </div>
                   <h4 class="product-title">Custom Occasion Gift Hamper</h4>
                   <p class="product-desc">
                     Aapki pasand ke colours, custom keychain, mini bouquet aur handwritten message card.
                   </p>
                   <div class="product-footer">
-                    <span class="price-note">Price WhatsApp par</span>
+                    <button type="button" class="add-cart-btn">
+                      <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="add-cart-label">Add to cart</span>
+                    </button>
                     <button
                       type="button"
                       class="card-order-link"
                       data-select-gift="Something else"
                       data-item-name="Custom Occasion Gift Hamper"
                     >
-                      <span>Order this</span>
+                      <span>Order</span>
                       <span class="order-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
@@ -686,7 +915,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <p class="footer-name">Vallari Hastkala</p>
+          <img src="assets/logo.png" alt="Vallari Hastkala" class="footer-logo-img" />
           <p class="footer-tagline">Handmade with care, India</p>
         </div>
 
@@ -720,6 +949,78 @@
       </div>
     </footer>
   </div>
+
+  <!-- Slide-over Cart & Liked Drawer -->
+  <div id="bag-backdrop" class="bag-backdrop" hidden></div>
+  <aside
+    id="bag-drawer"
+    class="bag-drawer"
+    aria-label="Shopping cart and liked products"
+    aria-hidden="true"
+  >
+    <div class="bag-drawer-header">
+      <div class="bag-tabs" role="tablist">
+        <button
+          type="button"
+          class="bag-tab is-active"
+          data-drawer-tab-btn="cart"
+          role="tab"
+          aria-selected="true"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2.5 3.5h2.7l2.2 11.2a1.5 1.5 0 0 0 1.47 1.2h9.55a1.5 1.5 0 0 0 1.46-1.15L21.5 7.5H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Cart (<span class="js-cart-count">0</span>)</span>
+        </button>
+        <button
+          type="button"
+          class="bag-tab"
+          data-drawer-tab-btn="liked"
+          role="tab"
+          aria-selected="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.36C.78 9.4 2.4 5.5 6.2 5.1c2.2-.23 4.2.9 5.8 2.7 1.6-1.8 3.6-2.93 5.8-2.7 3.8.4 5.42 4.3 3.53 7.54C19 16.65 12 21 12 21Z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Liked (<span class="js-like-count">0</span>)</span>
+        </button>
+      </div>
+      <button
+        type="button"
+        id="bag-close"
+        class="bag-close-btn"
+        aria-label="Close drawer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div id="bag-body" class="bag-drawer-body"></div>
+
+    <div id="bag-footer" class="bag-drawer-footer" hidden>
+      <a
+        id="bag-whatsapp-order"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-shine btn-full"
+      >
+        Order Cart on WhatsApp
+      </a>
+      <button
+        type="button"
+        id="bag-fill-form"
+        class="btn btn-secondary btn-full"
+      >
+        Fill in Custom Order Form
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast feedback banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
 
   <!-- Floating WhatsApp Button -->
   <a
