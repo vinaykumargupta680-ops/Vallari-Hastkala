@@ -1,0 +1,10 @@
+# OS & Editor temporary files
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+*.swp
+*~
+
+# Auto-sync local log
+auto-sync.log
