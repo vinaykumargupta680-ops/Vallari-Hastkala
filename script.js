@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
       id,
       name: card.getAttribute('data-product-name') || 'Handmade Item',
       category: card.getAttribute('data-product-category') || 'Craft',
+      price: Number(card.getAttribute('data-product-price') || 0),
       image: card.getAttribute('data-product-image') || '',
       giftType: card.getAttribute('data-gift-type') || 'Something else',
     });
@@ -309,16 +310,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const bagFooter = document.getElementById('bag-footer');
   const bagWhatsappBtn = document.getElementById('bag-whatsapp-order');
   const bagFillFormBtn = document.getElementById('bag-fill-form');
+  const bagSubtotalVal = document.getElementById('bag-subtotal-val');
   const drawerTabBtns = document.querySelectorAll('[data-drawer-tab-btn]');
   let activeDrawerTab = 'cart';
+
+  function getCartSubtotal() {
+    return cartItems.reduce((sum, entry) => {
+      const product = catalogMap.get(entry.id);
+      return product ? sum + product.price * entry.qty : sum;
+    }, 0);
+  }
 
   function buildCartSummaryText() {
     const lines = cartItems
       .map((entry, index) => {
         const product = catalogMap.get(entry.id);
-        return product ? `${index + 1}. ${product.name} (Qty: ${entry.qty})` : null;
+        if (!product) return null;
+        const lineTotal = product.price * entry.qty;
+        return `${index + 1}. ${product.name} (₹${product.price} x ${entry.qty} = ₹${lineTotal})`;
       })
       .filter(Boolean);
+    const total = getCartSubtotal();
+    if (total > 0) {
+      lines.push(`\nEstimated Total: ₹${total}`);
+    }
     return lines.join('\n');
   }
 
@@ -355,6 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       validCart.forEach((entry) => {
         const product = catalogMap.get(entry.id);
+        const lineTotal = product.price * entry.qty;
         const cardEl = document.createElement('div');
         cardEl.className = 'bag-item-card';
         cardEl.innerHTML = `
@@ -363,6 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div>
               <span class="bag-item-cat">${product.category}</span>
               <p class="bag-item-name">${product.name}</p>
+              <p class="bag-item-price">₹${product.price} each &middot; Total: ₹${lineTotal}</p>
             </div>
             <div class="bag-item-controls">
               <div class="qty-control">
@@ -377,8 +394,11 @@ document.addEventListener('DOMContentLoaded', () => {
         bagBody.appendChild(cardEl);
       });
 
+      if (bagSubtotalVal) {
+        bagSubtotalVal.textContent = `₹${getCartSubtotal()}`;
+      }
       const cartSummary = buildCartSummaryText();
-      const whatsappMsg = `Namaste Vallari Hastkala!\nMain in items ke baare mein order/price jaanna chahta/chahti hoon:\n\n${cartSummary}`;
+      const whatsappMsg = `Namaste Vallari Hastkala!\nMain in items ko order karna chahta/chahti hoon:\n\n${cartSummary}`;
       if (bagWhatsappBtn) {
         bagWhatsappBtn.setAttribute(
           'href',
@@ -414,6 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div>
               <span class="bag-item-cat">${product.category}</span>
               <p class="bag-item-name">${product.name}</p>
+              <p class="bag-item-price">Starting ₹${product.price}</p>
             </div>
             <div class="bag-item-controls">
               <button type="button" class="bag-move-btn" data-move-to-cart="${product.id}">+ Add to cart</button>
@@ -562,10 +583,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const firstItem = cartItems.length > 0 ? catalogMap.get(cartItems[0].id) : null;
       const selectValue =
         cartItems.length > 1
-          ? 'Keychain + bouquet combo'
+          ? 'Custom Combo / Something else'
           : firstItem
           ? firstItem.giftType
-          : 'Something else';
+          : 'Custom Combo / Something else';
       focusOrderForm(selectValue, `Cart Items:\n${summary}\n\nColours / Name / Occasion: `);
     });
   }
