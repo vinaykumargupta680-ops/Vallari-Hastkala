@@ -5,8 +5,8 @@
    (Country code ke saath bina + ke, jaise "919876543210")
    ========================================================= */
 const SITE_CONFIG = {
-  whatsappNumber: '919876543210',
-  instagramUrl: 'https://instagram.com/vallarihastkala',
+  whatsappNumber: '916391409332',
+  instagramUrl: 'https://www.instagram.com/vallari_hastkala?avpt=NnNkY2licDM3azli',
   defaultGreeting:
     'Hi Vallari Hastkala, I would like to enquire about a custom handmade order.',
 };
