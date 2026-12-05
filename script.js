@@ -1,5 +1,5 @@
 /* =========================================================
-   Vallari Hastkala — Site Configuration & Interactivity
+   Vallari Hastkala — Site Configuration & Motion Interactions
    =========================================================
    Apna WhatsApp number aur Instagram handle yahan update karein:
    (Country code ke saath bina + ke, jaise "919876543210")
@@ -25,7 +25,40 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('href', SITE_CONFIG.instagramUrl);
   });
 
-  // 2. Mobile Side Navigation Drawer Toggle
+  // 2. Scroll Progress Bar
+  const progressBar = document.getElementById('scroll-progress-bar');
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressBar.style.width = `${percent.toFixed(1)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // 3. Scroll-Reveal Animations
+  const revealElements = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealElements.length > 0) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -45px 0px', threshold: 0.08 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 4. Mobile Side Navigation Drawer Toggle
   const sideNav = document.getElementById('side-nav');
   const toggleBtn = document.getElementById('sidebar-toggle');
   const closeBtn = document.getElementById('sidebar-close');
@@ -60,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Category Filtering (synced between Side Nav + Category Filter Tabs)
+  // 5. Category Filtering with Smooth Motion (synced between Side Nav + Category Filter Tabs)
   const categoryButtons = document.querySelectorAll('[data-filter-category]');
   const categoryGroups = document.querySelectorAll('.category-group[data-category]');
   const productsSection = document.getElementById('products');
@@ -78,6 +111,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const groupCat = group.getAttribute('data-category');
       const visible = category === 'all' || groupCat === category;
       group.classList.toggle('is-hidden', !visible);
+
+      if (visible) {
+        group.classList.remove('is-switching');
+        // Force reflow to replay category switch motion cleanly
+        void group.offsetWidth;
+        group.classList.add('is-switching');
+        group.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
     });
 
     if (shouldScroll && productsSection) {
@@ -96,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Scroll-Spy for Side Navigation Section Links
+  // 6. Scroll-Spy for Side Navigation Section Links
   const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');
   const trackedSections = ['top', 'products', 'how-ordering-works', 'custom-order']
     .map((id) => document.getElementById(id))
@@ -123,9 +164,10 @@ document.addEventListener('DOMContentLoaded', () => {
     trackedSections.forEach((sec) => observer.observe(sec));
   }
 
-  // 5. Product card "Order this ->" quick-select buttons
+  // 7. Product card "Order this ->" quick-select buttons + highlight pulse
   const giftSelect = document.getElementById('gift-type');
   const orderSection = document.getElementById('custom-order');
+  const orderCard = document.querySelector('.order-card');
   const detailsField = document.getElementById('order-details');
 
   document.querySelectorAll('[data-select-gift]').forEach((btn) => {
@@ -136,11 +178,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (giftSelect && selectedGift) {
         giftSelect.value = selectedGift;
       }
-      if (detailsField && itemName && !detailsField.value.trim()) {
-        detailsField.value = `Interested in: ${itemName}\n`;
+      if (detailsField && itemName) {
+        const currentText = detailsField.value.trim();
+        if (!currentText || currentText.startsWith('Interested in:')) {
+          detailsField.value = `Interested in: ${itemName}\n`;
+        }
       }
       if (orderSection) {
         orderSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (orderCard) {
+        orderCard.classList.add('is-highlighted');
+        setTimeout(() => orderCard.classList.remove('is-highlighted'), 1200);
       }
       if (detailsField) {
         setTimeout(() => detailsField.focus({ preventScroll: true }), 450);
@@ -148,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. Custom order form submission -> Formatted WhatsApp message
+  // 8. Custom order form submission -> Formatted WhatsApp message
   const orderForm = document.getElementById('custom-order-form');
   const errorBox = document.getElementById('form-error');
   const previewBox = document.getElementById('order-preview');
@@ -207,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
-  // 7. Copy message helper
+  // 9. Copy message helper
   if (copyMessageBtn) {
     copyMessageBtn.addEventListener('click', async () => {
       const textToCopy = previewText.textContent;
