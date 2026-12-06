@@ -270,6 +270,15 @@ p {
   }
 }
 
+@keyframes watermarkFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -52%) rotate(-10deg) scale(1.025);
+  }
+}
+
 @keyframes bloomFloatSpin {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
@@ -898,6 +907,53 @@ a:focus-visible {
 .ambient-petal-6 { left: 79%; font-size: 0.95rem; color: #D98E7E; animation-duration: 17s; animation-delay: -6s; }
 .ambient-petal-7 { left: 89%; font-size: 0.88rem; color: var(--sage-deep); animation-duration: 22s; animation-delay: -13s; }
 .ambient-petal-8 { left: 94%; font-size: 1rem; color: var(--sage); animation-duration: 20s; animation-delay: -8s; }
+
+/* Background Vallari Hastkala Watermark */
+.ambient-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.065;
+  animation: watermarkFloat 16s ease-in-out infinite;
+}
+
+.ambient-watermark-mark {
+  width: clamp(90px, 12vw, 150px);
+  height: clamp(90px, 12vw, 150px);
+  object-fit: contain;
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+  filter: grayscale(20%);
+}
+
+.ambient-watermark-text {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--sage-deep);
+}
+
+.ambient-watermark-sub {
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.3vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
 
 /* =========================================================
    1. Hero Section
