@@ -715,6 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8b. Product Quick-View Lightbox Modal
   const lightbox = document.getElementById('product-lightbox');
   const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxImgWrap = document.querySelector('.lightbox-image-wrap');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCat = document.getElementById('lightbox-cat');
   const lightboxPrice = document.getElementById('lightbox-price');
@@ -723,6 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxAddCart = document.getElementById('lightbox-add-cart');
   const lightboxOrderNow = document.getElementById('lightbox-order-now');
   let activeLightboxProduct = null;
+  let lightboxCloseTimer = null;
 
   function openLightbox(card) {
     if (!lightbox || !card) return;
@@ -730,6 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const product = catalogMap.get(id);
     if (!product) return;
 
+    clearTimeout(lightboxCloseTimer);
     const descEl = card.querySelector('.product-desc');
     activeLightboxProduct = product;
 
@@ -742,15 +745,45 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxTitle) lightboxTitle.textContent = product.name;
     if (lightboxDesc) lightboxDesc.textContent = descEl ? descEl.textContent.trim() : '';
 
+    lightbox.classList.remove('is-open', 'is-closing');
     lightbox.hidden = false;
     lightbox.setAttribute('aria-hidden', 'false');
+    void lightbox.offsetWidth;
+    lightbox.classList.add('is-open');
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    lightbox.classList.add('is-closing');
     lightbox.setAttribute('aria-hidden', 'true');
     activeLightboxProduct = null;
+
+    if (prefersReducedMotion) {
+      lightbox.classList.remove('is-closing');
+      lightbox.hidden = true;
+      return;
+    }
+
+    clearTimeout(lightboxCloseTimer);
+    lightboxCloseTimer = setTimeout(() => {
+      lightbox.classList.remove('is-closing');
+      lightbox.hidden = true;
+    }, 210);
+  }
+
+  if (lightboxImgWrap && lightboxImg && !prefersReducedMotion && supportsHover) {
+    lightboxImgWrap.addEventListener('mousemove', (e) => {
+      const rect = lightboxImgWrap.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      lightboxImg.style.setProperty('--lb-rx', `${(-py * 8).toFixed(2)}deg`);
+      lightboxImg.style.setProperty('--lb-ry', `${(px * 8).toFixed(2)}deg`);
+    });
+    lightboxImgWrap.addEventListener('mouseleave', () => {
+      lightboxImg.style.removeProperty('--lb-rx');
+      lightboxImg.style.removeProperty('--lb-ry');
+    });
   }
 
   productCards.forEach((card) => {

@@ -195,14 +195,49 @@ p {
   }
 }
 
-@keyframes lightboxPop {
+@keyframes lightboxBackdropIn {
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(14px);
+    backdrop-filter: blur(0px);
   }
   to {
     opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes lightboxPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(30px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lightboxImgIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) rotate(-1.5deg) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes lightboxFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
@@ -1217,6 +1252,11 @@ a:focus-visible {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
   border-color: var(--sage-deep);
   box-shadow: var(--shadow-hover);
+}
+
+.product-card:active {
+  transform: scale(0.975);
+  transition-duration: 0.12s;
 }
 
 .product-card.reveal:not(.is-visible) {
@@ -2300,12 +2340,24 @@ a:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: rgba(47, 59, 47, 0.55);
-  backdrop-filter: blur(5px);
+  background-color: rgba(47, 59, 47, 0.56);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.lightbox-backdrop.is-open {
+  opacity: 1;
+  animation: lightboxBackdropIn 0.3s var(--ease-out-expo) forwards;
+}
+
+.lightbox-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 .lightbox-backdrop[hidden] {
@@ -2315,15 +2367,27 @@ a:focus-visible {
 .lightbox-card {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  box-shadow: 0 24px 60px rgba(47, 59, 47, 0.28);
-  animation: lightboxPop 0.3s var(--ease-out-expo);
+  grid-template-columns: 1.05fr 0.95fr;
+  box-shadow: 0 28px 70px rgba(47, 59, 47, 0.34);
+  transform-origin: center center;
+}
+
+.lightbox-backdrop.is-open .lightbox-card {
+  animation: lightboxPop 0.46s var(--ease-out-expo) forwards;
+}
+
+.lightbox-backdrop.is-closing .lightbox-card {
+  transform: scale(0.92) translateY(16px);
+  opacity: 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .lightbox-close-btn {
@@ -2340,34 +2404,98 @@ a:focus-visible {
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.2s ease;
 }
 
 .lightbox-close-btn:hover {
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.06);
   background-color: var(--sage-pale);
 }
 
 .lightbox-image-wrap {
-  background-color: #F7F1E1;
-  padding: 0.85rem;
+  position: relative;
+  background: radial-gradient(circle at center, #FFFDF7 0%, #F4ECDA 100%);
+  padding: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.lightbox-image-wrap::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 175, 136, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatGentle 5s ease-in-out infinite;
 }
 
 .lightbox-image-wrap img {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-height: 400px;
+  max-height: 410px;
   object-fit: contain;
   border-radius: var(--radius-md);
+  filter: drop-shadow(0 14px 24px rgba(47, 59, 47, 0.16));
+  transform: perspective(900px) rotateX(var(--lb-rx, 0deg)) rotateY(var(--lb-ry, 0deg)) scale(var(--lb-scale, 1));
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.lightbox-backdrop.is-open .lightbox-image-wrap img {
+  animation:
+    lightboxImgIn 0.52s var(--ease-out-expo) 0.06s both,
+    lightboxFloat 5.5s ease-in-out 0.65s infinite;
+}
+
+.lightbox-image-wrap:hover img {
+  --lb-scale: 1.05;
 }
 
 .lightbox-body {
-  padding: 1.75rem 1.65rem;
+  padding: 1.85rem 1.7rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.lightbox-meta,
+.lightbox-title,
+.lightbox-desc,
+.lightbox-actions {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
+}
+
+.lightbox-backdrop.is-open .lightbox-meta {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 90ms;
+}
+
+.lightbox-backdrop.is-open .lightbox-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 150ms;
+}
+
+.lightbox-backdrop.is-open .lightbox-desc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 210ms;
+}
+
+.lightbox-backdrop.is-open .lightbox-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 270ms;
 }
 
 .lightbox-meta {
@@ -2459,6 +2587,10 @@ a:focus-visible {
   .about-card .seller-detail-item,
   .about-card .about-chip,
   .order-card .form-group,
+  .lightbox-meta,
+  .lightbox-title,
+  .lightbox-desc,
+  .lightbox-actions,
   .hero-anim,
   .hero-anim-media {
     opacity: 1;
