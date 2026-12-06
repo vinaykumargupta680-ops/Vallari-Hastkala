@@ -1,8 +1,8 @@
 /* =========================================================
    Vallari Hastkala — Site Configuration, Cart, Likes & Motion
    =========================================================
-   Apna WhatsApp number aur Instagram handle yahan update karein:
-   (Country code ke saath bina + ke, jaise "919876543210")
+   Update your WhatsApp number and Instagram handle here:
+   (Include country code without +, e.g. "919876543210")
    ========================================================= */
 const SITE_CONFIG = {
   whatsappNumber: '916391409332',
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </svg>
             </div>
             <p class="bag-empty-title">Your cart is empty</p>
-            <p>Kisi bhi product par "Add to cart" dabayein aur apna custom order banayein.</p>
+            <p>Tap "Add to cart" on any product to build your custom order.</p>
           </div>
         `;
         return;
@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bagSubtotalVal.textContent = `₹${getCartSubtotal()}`;
       }
       const cartSummary = buildCartSummaryText();
-      const whatsappMsg = `Namaste Vallari Hastkala!\nMain in items ko order karna chahta/chahti hoon:\n\n${cartSummary}`;
+      const whatsappMsg = `Hello Vallari Hastkala!\nI would like to order the following items:\n\n${cartSummary}`;
       if (bagWhatsappBtn) {
         bagWhatsappBtn.setAttribute(
           'href',
@@ -514,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </svg>
             </div>
             <p class="bag-empty-title">No liked items yet</p>
-            <p>Product photo ke dil (heart) icon par click karke apni pasand save karein.</p>
+            <p>Tap the heart icon on any product photo to save your favourites here.</p>
           </div>
         `;
         return;
@@ -802,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!name || !details) {
       errorBox.textContent =
-        'Kripya apna naam aur order details zaroor bharein taaki hum aapka message taiyar kar sakein.';
+        'Please enter your name and order details so we can prepare your WhatsApp message.';
       errorBox.hidden = false;
       previewBox.hidden = true;
       if (!name) {
@@ -816,8 +816,8 @@ document.addEventListener('DOMContentLoaded', () => {
     errorBox.hidden = true;
 
     const messageLines = [
-      'Namaste Vallari Hastkala!',
-      'Main ek custom order dena chahta/chahti hoon:',
+      'Hello Vallari Hastkala!',
+      'I would like to place a custom order:',
       '',
       `Name: ${name}`,
       `Item: ${giftType}`,
