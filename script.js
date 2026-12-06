@@ -279,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shouldScroll && productsSection) {
       productsSection.scrollIntoView({ behavior: 'smooth' });
     }
+    scheduleScrollReveals();
   }
 
   categoryButtons.forEach((btn) => {
