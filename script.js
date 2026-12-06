@@ -50,6 +50,60 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  // 2b. Back-to-Top Button
+  const backToTopBtn = document.getElementById('back-to-top');
+  function updateBackToTop() {
+    if (!backToTopBtn) return;
+    backToTopBtn.hidden = window.scrollY < 420;
+  }
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  updateBackToTop();
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 2c. Hero Frame Parallax & Card 3D Tilt / Spotlight (pointer devices only)
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsHover =
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!prefersReducedMotion && supportsHover) {
+    const heroStack = document.querySelector('.hero-frame-stack');
+    const heroSection = document.querySelector('.hero-section');
+    if (heroSection && heroStack) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroStack.style.transform = `perspective(1000px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(
+          -y * 5
+        ).toFixed(2)}deg)`;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        heroStack.style.transform = '';
+      });
+    }
+
+    document.querySelectorAll('.product-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty('--rx', `${((0.5 - py) * 6).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    });
+  }
+
   // 3. Scroll-Reveal Animations
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealElements.length > 0) {
@@ -592,6 +646,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial sync of cards & badges on load
   syncCardsAndBadges();
+
+  // 8b. Product Quick-View Lightbox Modal
+  const lightbox = document.getElementById('product-lightbox');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCat = document.getElementById('lightbox-cat');
+  const lightboxPrice = document.getElementById('lightbox-price');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxDesc = document.getElementById('lightbox-desc');
+  const lightboxAddCart = document.getElementById('lightbox-add-cart');
+  const lightboxOrderNow = document.getElementById('lightbox-order-now');
+  let activeLightboxProduct = null;
+
+  function openLightbox(card) {
+    if (!lightbox || !card) return;
+    const id = card.getAttribute('data-product-id');
+    const product = catalogMap.get(id);
+    if (!product) return;
+
+    const descEl = card.querySelector('.product-desc');
+    activeLightboxProduct = product;
+
+    if (lightboxImg) {
+      lightboxImg.src = product.image;
+      lightboxImg.alt = product.name;
+    }
+    if (lightboxCat) lightboxCat.textContent = product.category;
+    if (lightboxPrice) lightboxPrice.textContent = `₹${product.price}`;
+    if (lightboxTitle) lightboxTitle.textContent = product.name;
+    if (lightboxDesc) lightboxDesc.textContent = descEl ? descEl.textContent.trim() : '';
+
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    activeLightboxProduct = null;
+  }
+
+  productCards.forEach((card) => {
+    const imgWrap = card.querySelector('.product-image-wrap');
+    if (!imgWrap) return;
+    imgWrap.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('.like-btn')) return;
+      openLightbox(card);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  if (lightboxAddCart) {
+    lightboxAddCart.addEventListener('click', () => {
+      if (!activeLightboxProduct) return;
+      const existing = cartItems.find((c) => c.id === activeLightboxProduct.id);
+      if (existing) existing.qty += 1;
+      else cartItems.push({ id: activeLightboxProduct.id, qty: 1 });
+      saveJson(STORAGE_KEYS.cart, cartItems);
+      syncCardsAndBadges();
+      bumpBadges('.js-cart-count');
+      showToast(`Added ${activeLightboxProduct.name} to cart`);
+    });
+  }
+
+  if (lightboxOrderNow) {
+    lightboxOrderNow.addEventListener('click', () => {
+      if (!activeLightboxProduct) return;
+      const prod = activeLightboxProduct;
+      closeLightbox();
+      focusOrderForm(prod.giftType, `Interested in: ${prod.name} (₹${prod.price})\n`);
+    });
+  }
 
   // 9. Product card "Order ->" & Cart -> Custom Order Form integration
   const giftSelect = document.getElementById('gift-type');

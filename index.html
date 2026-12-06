@@ -192,12 +192,17 @@
     <main>
       <!-- 1. Hero Section -->
       <section class="hero-section">
-        <!-- Soft decorative botanical SVG accent -->
+        <!-- Soft decorative botanical SVG & drifting petals -->
         <svg class="hero-botanical-bg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
           <path
             d="M40 280C95 225 140 165 245 55M115 205C85 182 72 145 86 112C118 126 135 160 124 198ZM165 148C198 138 228 112 242 78C206 78 178 102 165 138Z"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
+        <div class="hero-petals" aria-hidden="true">
+          <span class="hero-petal hero-petal-1">✿</span>
+          <span class="hero-petal hero-petal-2">❀</span>
+          <span class="hero-petal hero-petal-3">✿</span>
+        </div>
 
         <div class="container hero-grid">
           <div class="hero-content">
@@ -246,10 +251,37 @@
                   <p class="hero-float-sub">Customised to your colours &amp; name</p>
                 </div>
               </div>
+              <div class="hero-float-price">
+                <span>Gifts from &#8377;39</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Animated Craft Marquee Ribbon -->
+      <div class="craft-marquee" aria-hidden="true">
+        <div class="craft-marquee-track">
+          <div class="craft-marquee-group">
+            <span>&#10047; Handcrafted in Ghaziabad</span>
+            <span>&#10047; Keychains from &#8377;39</span>
+            <span>&#10047; Hair Clips &amp; Claws</span>
+            <span>&#10047; Everlasting Flower Bouquets &#8377;199</span>
+            <span>&#10047; Glowing Table Lamps &#8377;299</span>
+            <span>&#10047; Pen Stands &amp; Cute Teddies</span>
+            <span>&#10047; Pan-India Safe Delivery</span>
+          </div>
+          <div class="craft-marquee-group" aria-hidden="true">
+            <span>&#10047; Handcrafted in Ghaziabad</span>
+            <span>&#10047; Keychains from &#8377;39</span>
+            <span>&#10047; Hair Clips &amp; Claws</span>
+            <span>&#10047; Everlasting Flower Bouquets &#8377;199</span>
+            <span>&#10047; Glowing Table Lamps &#8377;299</span>
+            <span>&#10047; Pen Stands &amp; Cute Teddies</span>
+            <span>&#10047; Pan-India Safe Delivery</span>
+          </div>
+        </div>
+      </div>
 
       <!-- 2. Products Section (Category-Wise) -->
       <section class="products-section" id="products">
@@ -886,8 +918,42 @@
     </div>
   </aside>
 
+  <!-- Product Quick-View Lightbox Modal -->
+  <div id="product-lightbox" class="lightbox-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="Close product preview">
+        &times;
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-body">
+        <div class="lightbox-meta">
+          <span id="lightbox-cat" class="product-tag"></span>
+          <span id="lightbox-price" class="price-note"></span>
+        </div>
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-add-cart" class="btn btn-primary btn-shine">
+            Add to cart
+          </button>
+          <button type="button" id="lightbox-order-now" class="btn btn-secondary">
+            Custom Order &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast feedback banner -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top" hidden>
+    &uarr;
+  </button>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
