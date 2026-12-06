@@ -300,6 +300,12 @@ p {
   animation: scaleFadeIn 0.85s var(--ease-out-expo) 0.2s forwards;
 }
 
+.hero-section.is-hero-away .hero-anim,
+.hero-section.is-hero-away .hero-anim-media {
+  animation: none;
+  opacity: 0;
+}
+
 /* =========================================================
    Buttons (Ivory text #FBF8EC on Deep Sage #4F6B4F)
    ========================================================= */

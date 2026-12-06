@@ -104,31 +104,76 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Progressive Top-to-Bottom Scroll-Reveal Animations
-  const revealElements = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        let batchIdx = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            if (!el.style.getPropertyValue('--delay') && batchIdx > 0) {
-              el.style.setProperty('--delay', `${Math.min(batchIdx * 65, 260)}ms`);
-            }
-            batchIdx += 1;
-            el.classList.add('is-visible');
-            observer.unobserve(el);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
-    );
+  // 3. Repeatable Top-to-Bottom & Bottom-to-Top Scroll-Reveal Animations
+  const revealElements = Array.from(document.querySelectorAll('.reveal'));
+  const heroSectionEl = document.querySelector('.hero-section');
 
-    revealElements.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealElements.forEach((el) => el.classList.add('is-visible'));
+  revealElements.forEach((el) => {
+    if (el.style.getPropertyValue('--delay')) {
+      el.dataset.hasStaticDelay = '1';
+    }
+  });
+
+  function updateScrollReveals() {
+    if (prefersReducedMotion) {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+      if (heroSectionEl) heroSectionEl.classList.remove('is-hero-away');
+      return;
+    }
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight;
+    const atBottom = scrollTop + vh >= docHeight - 12;
+
+    if (heroSectionEl) {
+      const heroRect = heroSectionEl.getBoundingClientRect();
+      if (heroRect.bottom <= -45) {
+        heroSectionEl.classList.add('is-hero-away');
+      } else if (heroRect.bottom > 80) {
+        heroSectionEl.classList.remove('is-hero-away');
+      }
+    }
+
+    let batchIdx = 0;
+    revealElements.forEach((el) => {
+      if (el.classList.contains('is-hidden')) return;
+      const rect = el.getBoundingClientRect();
+      const shouldEnter =
+        (rect.top <= vh * 0.94 && rect.bottom >= 36) ||
+        (atBottom && rect.top < vh);
+      const shouldExit = rect.top >= vh + 45 || rect.bottom <= -45;
+
+      if (shouldEnter) {
+        if (!el.classList.contains('is-visible')) {
+          if (!el.dataset.hasStaticDelay && batchIdx > 0) {
+            el.style.setProperty('--delay', `${Math.min(batchIdx * 65, 260)}ms`);
+          }
+          batchIdx += 1;
+          el.classList.add('is-visible');
+        }
+      } else if (shouldExit && el.classList.contains('is-visible')) {
+        el.classList.remove('is-visible');
+        if (!el.dataset.hasStaticDelay) {
+          el.style.removeProperty('--delay');
+        }
+      }
+    });
   }
+
+  let revealRafPending = false;
+  function scheduleScrollReveals() {
+    if (revealRafPending) return;
+    revealRafPending = true;
+    window.requestAnimationFrame(() => {
+      revealRafPending = false;
+      updateScrollReveals();
+    });
+  }
+
+  window.addEventListener('scroll', scheduleScrollReveals, { passive: true });
+  window.addEventListener('resize', scheduleScrollReveals, { passive: true });
+  updateScrollReveals();
 
   // 3b. Smooth Image Shimmer -> Fade-in Loader while scrolling down
   document.querySelectorAll('.product-image-wrap img').forEach((img) => {
