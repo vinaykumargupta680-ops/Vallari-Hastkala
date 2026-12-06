@@ -2447,9 +2447,7 @@ a:focus-visible {
 }
 
 .lightbox-backdrop.is-open .lightbox-image-wrap img {
-  animation:
-    lightboxImgIn 0.52s var(--ease-out-expo) 0.06s both,
-    lightboxFloat 5.5s ease-in-out 0.65s infinite;
+  animation: lightboxImgIn 0.52s var(--ease-out-expo) 0.06s backwards;
 }
 
 .lightbox-image-wrap:hover img {
