@@ -259,6 +259,62 @@ p {
   }
 }
 
+@keyframes glowBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -18px, 0) scale(1.1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes bloomFloatSpin {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) rotate(18deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bloomFloatReverse {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 20px, 0) rotate(-20deg) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes petalCascade {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(26px, 48vh, 0) rotate(165deg) scale(1);
+    opacity: 0.4;
+  }
+  88% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotate(330deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
 /* Progressive Top-to-Bottom Scroll Reveal */
 .reveal {
   opacity: 0;
@@ -735,9 +791,113 @@ a:focus-visible {
 
 /* Main Content Shell shifted right of fixed sidebar on desktop */
 .page-shell {
+  position: relative;
   margin-left: var(--sidebar-width);
   min-height: 100vh;
 }
+
+.page-shell > main,
+.page-shell > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ambient Full-Page Moving Flowers & Petals Layer */
+.ambient-floral-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--sidebar-width);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  animation: glowBreathe 12s ease-in-out infinite;
+}
+
+.ambient-glow-1 {
+  top: -80px;
+  right: 6%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(156, 175, 136, 0.28) 0%, transparent 72%);
+}
+
+.ambient-glow-2 {
+  bottom: -90px;
+  left: 4%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(232, 184, 166, 0.22) 0%, transparent 72%);
+  animation-delay: -5s;
+}
+
+.ambient-bloom {
+  position: absolute;
+  will-change: transform;
+}
+
+.ambient-bloom-1 {
+  top: 11%;
+  left: 4%;
+  width: 110px;
+  height: 110px;
+  color: var(--sage);
+  animation: bloomFloatSpin 16s ease-in-out infinite;
+}
+
+.ambient-bloom-2 {
+  top: 42%;
+  right: 3%;
+  width: 126px;
+  height: 126px;
+  color: var(--sage-deep);
+  opacity: 0.55;
+  animation: bloomFloatReverse 19s ease-in-out infinite;
+}
+
+.ambient-bloom-3 {
+  bottom: 12%;
+  left: 6%;
+  width: 96px;
+  height: 96px;
+  color: #D98E7E;
+  animation: bloomFloatSpin 18s ease-in-out infinite -4s;
+}
+
+.ambient-bloom-4 {
+  bottom: 24%;
+  right: 8%;
+  width: 92px;
+  height: 92px;
+  color: var(--sage);
+  animation: bloomFloatReverse 15s ease-in-out infinite -7s;
+}
+
+.ambient-petal {
+  position: absolute;
+  top: -8vh;
+  line-height: 1;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalCascade linear infinite;
+}
+
+.ambient-petal-1 { left: 8%; font-size: 1.05rem; color: var(--sage); animation-duration: 15s; animation-delay: 0s; }
+.ambient-petal-2 { left: 21%; font-size: 0.9rem; color: #D98E7E; animation-duration: 18s; animation-delay: -4s; }
+.ambient-petal-3 { left: 36%; font-size: 1.15rem; color: var(--sage-deep); animation-duration: 21s; animation-delay: -9s; }
+.ambient-petal-4 { left: 52%; font-size: 0.85rem; color: #D8A45C; animation-duration: 16s; animation-delay: -2s; }
+.ambient-petal-5 { left: 66%; font-size: 1.1rem; color: var(--sage); animation-duration: 19s; animation-delay: -11s; }
+.ambient-petal-6 { left: 79%; font-size: 0.95rem; color: #D98E7E; animation-duration: 17s; animation-delay: -6s; }
+.ambient-petal-7 { left: 89%; font-size: 0.88rem; color: var(--sage-deep); animation-duration: 22s; animation-delay: -13s; }
+.ambient-petal-8 { left: 94%; font-size: 1rem; color: var(--sage); animation-duration: 20s; animation-delay: -8s; }
 
 /* =========================================================
    1. Hero Section
@@ -1533,7 +1693,7 @@ a:focus-visible {
    ========================================================= */
 .steps-section {
   padding: 4.5rem 0;
-  background-color: var(--sage-pale);
+  background-color: rgba(227, 234, 217, 0.72);
   border-top: 1px solid rgba(156, 175, 136, 0.55);
   border-bottom: 1px solid rgba(156, 175, 136, 0.55);
 }
@@ -2599,6 +2759,10 @@ a:focus-visible {
     opacity: 1;
     transform: none;
   }
+
+  .ambient-petal {
+    display: none;
+  }
 }
 
 /* =========================================================
@@ -2700,6 +2864,10 @@ a:focus-visible {
 
   .page-shell {
     margin-left: 0;
+  }
+
+  .ambient-floral-bg {
+    left: 0;
   }
 }
 
