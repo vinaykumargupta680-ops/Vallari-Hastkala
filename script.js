@@ -104,25 +104,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Scroll-Reveal Animations
+  // 3. Progressive Top-to-Bottom Scroll-Reveal Animations
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealElements.length > 0) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
+        let batchIdx = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            const el = entry.target;
+            if (!el.style.getPropertyValue('--delay') && batchIdx > 0) {
+              el.style.setProperty('--delay', `${Math.min(batchIdx * 65, 260)}ms`);
+            }
+            batchIdx += 1;
+            el.classList.add('is-visible');
+            observer.unobserve(el);
           }
         });
       },
-      { rootMargin: '0px 0px -45px 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
     );
 
     revealElements.forEach((el) => revealObserver.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
+
+  // 3b. Smooth Image Shimmer -> Fade-in Loader while scrolling down
+  document.querySelectorAll('.product-image-wrap img').forEach((img) => {
+    const wrap = img.closest('.product-image-wrap');
+    if (!wrap) return;
+    const markReady = () => wrap.classList.add('is-img-ready');
+    if (img.complete && img.naturalWidth > 0) {
+      markReady();
+    } else {
+      img.addEventListener('load', markReady, { once: true });
+      img.addEventListener('error', markReady, { once: true });
+    }
+  });
 
   // 4. Mobile Side Navigation Drawer Toggle
   const sideNav = document.getElementById('side-nav');

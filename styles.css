@@ -215,20 +215,74 @@ p {
   }
 }
 
-/* Scroll Reveal State */
+@keyframes imgShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Progressive Top-to-Bottom Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(34px) scale(0.965);
   transition:
-    opacity 0.65s var(--ease-out-expo),
-    transform 0.65s var(--ease-out-expo);
+    opacity 0.78s var(--ease-out-expo),
+    transform 0.78s var(--ease-out-expo);
   transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-28px) translateY(14px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(28px) translateY(14px);
+}
+
+.reveal.reveal-zoom {
+  transform: scale(0.94) translateY(20px);
 }
 
 .reveal.is-visible {
   opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Cascading Inner Details on Section Reveal */
+.about-card .seller-detail-item,
+.about-card .about-chip,
+.order-card .form-group {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+
+.about-card.is-visible .seller-detail-item,
+.about-card.is-visible .about-chip,
+.order-card.is-visible .form-group {
+  opacity: 1;
   transform: translateY(0);
 }
+
+.about-card.is-visible .about-chip:nth-child(1) { transition-delay: 80ms; }
+.about-card.is-visible .about-chip:nth-child(2) { transition-delay: 140ms; }
+.about-card.is-visible .about-chip:nth-child(3) { transition-delay: 200ms; }
+
+.about-card.is-visible .seller-detail-item:nth-child(1) { transition-delay: 110ms; }
+.about-card.is-visible .seller-detail-item:nth-child(2) { transition-delay: 170ms; }
+.about-card.is-visible .seller-detail-item:nth-child(3) { transition-delay: 230ms; }
+.about-card.is-visible .seller-detail-item:nth-child(4) { transition-delay: 290ms; }
+
+.order-card.is-visible .form-group:nth-of-type(1) { transition-delay: 70ms; }
+.order-card.is-visible .form-group:nth-of-type(2) { transition-delay: 130ms; }
+.order-card.is-visible .form-group:nth-of-type(3) { transition-delay: 190ms; }
+.order-card.is-visible .form-group:nth-of-type(4) { transition-delay: 250ms; }
 
 /* Hero Stagger Entrance */
 .hero-anim {
@@ -1159,14 +1213,33 @@ a:focus-visible {
   box-shadow: var(--shadow-hover);
 }
 
+.product-card.reveal:not(.is-visible) {
+  transition:
+    opacity 0.78s var(--ease-out-expo),
+    transform 0.78s var(--ease-out-expo);
+}
+
 .product-image-wrap {
   position: relative;
   aspect-ratio: 1 / 1;
   padding: 0.4rem;
   overflow: hidden;
   background-color: #F7F1E1;
+  background-image: linear-gradient(
+    110deg,
+    #F7F1E1 25%,
+    #EEF3E7 45%,
+    #F7F1E1 65%
+  );
+  background-size: 220% 100%;
+  animation: imgShimmer 1.8s ease-in-out infinite;
   border-bottom: 1px solid rgba(156, 175, 136, 0.45);
   cursor: zoom-in;
+}
+
+.product-image-wrap.is-img-ready {
+  background-image: none;
+  animation: none;
 }
 
 .product-image-wrap::after {
@@ -1196,10 +1269,19 @@ a:focus-visible {
   height: 100%;
   object-fit: contain;
   border-radius: calc(var(--radius-md) - 6px);
-  transition: transform 0.5s var(--ease-out-expo);
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s var(--ease-out-expo);
 }
 
-.product-card:hover .product-image-wrap img {
+.product-image-wrap.is-img-ready img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.product-card:hover .product-image-wrap.is-img-ready img {
   transform: scale(1.03);
 }
 
@@ -2365,8 +2447,19 @@ a:focus-visible {
   }
 
   .reveal,
+  .reveal.reveal-left,
+  .reveal.reveal-right,
+  .reveal.reveal-zoom,
+  .about-card .seller-detail-item,
+  .about-card .about-chip,
+  .order-card .form-group,
   .hero-anim,
   .hero-anim-media {
+    opacity: 1;
+    transform: none;
+  }
+
+  .product-image-wrap img {
     opacity: 1;
     transform: none;
   }
