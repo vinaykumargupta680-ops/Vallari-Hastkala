@@ -194,11 +194,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeBtn = document.getElementById('sidebar-close');
   const backdrop = document.getElementById('sidebar-backdrop');
 
+  function syncBodyScrollLock() {
+    const hasOpenSidebar = Boolean(sideNav && sideNav.classList.contains('is-open'));
+    const hasOpenDrawer = Boolean(bagDrawer && bagDrawer.classList.contains('is-open'));
+    const hasOpenLightbox = Boolean(lightbox && !lightbox.hidden);
+    document.body.classList.toggle(
+      'no-scroll',
+      hasOpenSidebar || hasOpenDrawer || hasOpenLightbox
+    );
+  }
+
   function openSidebar() {
     if (!sideNav) return;
     sideNav.classList.add('is-open');
     if (backdrop) backdrop.hidden = false;
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    syncBodyScrollLock();
   }
 
   function closeSidebar() {
@@ -206,7 +217,14 @@ document.addEventListener('DOMContentLoaded', () => {
     sideNav.classList.remove('is-open');
     if (backdrop) backdrop.hidden = true;
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    syncBodyScrollLock();
   }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && sideNav && sideNav.classList.contains('is-open')) {
+      closeSidebar();
+    }
+  });
 
   if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
   if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
@@ -617,6 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (bagBackdrop) bagBackdrop.hidden = false;
     closeSidebar();
+    syncBodyScrollLock();
   }
 
   function closeBagDrawer() {
@@ -625,6 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bagDrawer.setAttribute('aria-hidden', 'true');
     }
     if (bagBackdrop) bagBackdrop.hidden = true;
+    syncBodyScrollLock();
   }
 
   document.querySelectorAll('.js-open-drawer').forEach((btn) => {
@@ -750,6 +770,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.setAttribute('aria-hidden', 'false');
     void lightbox.offsetWidth;
     lightbox.classList.add('is-open');
+    syncBodyScrollLock();
   }
 
   function closeLightbox() {
@@ -762,6 +783,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion) {
       lightbox.classList.remove('is-closing');
       lightbox.hidden = true;
+      syncBodyScrollLock();
       return;
     }
 
@@ -769,6 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxCloseTimer = setTimeout(() => {
       lightbox.classList.remove('is-closing');
       lightbox.hidden = true;
+      syncBodyScrollLock();
     }, 210);
   }
 
