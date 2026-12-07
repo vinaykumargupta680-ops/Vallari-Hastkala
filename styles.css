@@ -2041,12 +2041,29 @@ a:focus-visible {
 }
 
 /* =========================================================
-   5. Customer Reviews & Write a Review Section
+   6. Customer Reviews & Write a Review Section (Compact)
    ========================================================= */
 .reviews-section {
-  padding: 4.5rem 0;
-  background-color: rgba(227, 234, 217, 0.52);
-  border-bottom: 1px solid rgba(156, 175, 136, 0.45);
+  padding: 2.5rem 0 2.9rem;
+  background-color: rgba(227, 234, 217, 0.44);
+  border-top: 1px solid rgba(156, 175, 136, 0.45);
+}
+
+.reviews-container {
+  max-width: 720px;
+}
+
+.reviews-section .section-header {
+  margin-bottom: 1.15rem;
+}
+
+.reviews-section .section-title {
+  font-size: clamp(1.38rem, 2.3vw, 1.72rem);
+  margin-bottom: 0.28rem;
+}
+
+.reviews-section .section-subtitle {
+  font-size: 0.9rem;
 }
 
 .reviews-summary-bar {
@@ -2054,53 +2071,58 @@ a:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.8rem;
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.4rem;
-  margin-bottom: 1.65rem;
+  padding: 0.78rem 1rem;
+  margin-bottom: 1rem;
   box-shadow: var(--shadow-soft);
 }
 
 .reviews-summary-left {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.75rem;
 }
 
 .reviews-score-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 74px;
-  padding: 0.5rem 0.85rem;
+  min-width: 58px;
+  padding: 0.36rem 0.65rem;
   border-radius: var(--radius-sm);
   background-color: var(--sage-deep);
   color: var(--bg-ivory);
   font-family: var(--font-heading);
-  font-size: 1.18rem;
+  font-size: 0.98rem;
   font-weight: 700;
 }
 
 .reviews-summary-title {
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.92rem;
   color: var(--text-dark);
 }
 
 .reviews-summary-sub {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+#toggle-review-form-btn {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.86rem;
 }
 
 .review-form-card {
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
-  border-top: 4px solid var(--sage-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  margin-bottom: 1.75rem;
+  border-top: 3px solid var(--sage-deep);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.25rem;
+  margin-bottom: 1.15rem;
   box-shadow: var(--shadow-soft);
   animation: fadeSlideUp 0.35s var(--ease-out-expo);
 }
@@ -2113,28 +2135,28 @@ a:focus-visible {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 0.85rem;
+  margin-bottom: 0.95rem;
 }
 
 .review-form-title {
-  font-size: 1.32rem;
-  margin-bottom: 0.2rem;
+  font-size: 1.12rem;
+  margin-bottom: 0.15rem;
 }
 
 .review-form-sub {
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
 .review-form-close {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid var(--sage);
   background-color: var(--bg-ivory);
   color: var(--text-dark);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
@@ -2148,7 +2170,7 @@ a:focus-visible {
 
 .review-star-label {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--text-dark);
 }
 
@@ -2156,20 +2178,20 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.7rem;
 }
 
 .star-rating-picker {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .star-pick-btn {
   border: none;
   background: transparent;
-  padding: 0.15rem 0.22rem;
-  font-size: 1.75rem;
+  padding: 0.12rem 0.18rem;
+  font-size: 1.45rem;
   line-height: 1;
   color: #D2D9CA;
   cursor: pointer;
@@ -2186,7 +2208,7 @@ a:focus-visible {
 }
 
 .star-rating-caption {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--sage-deep);
 }
@@ -2194,7 +2216,12 @@ a:focus-visible {
 .review-form-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
+}
+
+.review-form-actions .btn {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.88rem;
 }
 
 .review-success-box {
@@ -2202,9 +2229,9 @@ a:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
   background-color: var(--bg-card);
   border: 1px solid var(--sage-deep);
   border-radius: var(--radius-md);
@@ -2217,25 +2244,25 @@ a:focus-visible {
 }
 
 .review-success-text {
-  font-size: 0.94rem;
+  font-size: 0.86rem;
   color: var(--text-dark);
 }
 
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 0.9rem;
 }
 
 .review-card {
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
   border-radius: var(--radius-md);
-  padding: 1.3rem 1.35rem;
+  padding: 0.95rem 1.05rem;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.5rem;
   animation: fadeSlideUp 0.45s var(--ease-out-expo);
 }
 
@@ -2243,48 +2270,48 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .review-stars {
   color: #D89A32;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
 }
 
 .review-item-pill {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--sage-deep);
   background-color: var(--sage-pale);
-  padding: 0.2rem 0.65rem;
+  padding: 0.16rem 0.55rem;
   border-radius: 999px;
 }
 
 .review-card-text {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--text-dark);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .review-card-footer {
   margin-top: auto;
-  padding-top: 0.65rem;
+  padding-top: 0.5rem;
   border-top: 1px dashed rgba(156, 175, 136, 0.55);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .review-author-name {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   color: var(--sage-deep);
 }
 
 .review-date {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
@@ -2292,11 +2319,11 @@ a:focus-visible {
   border: none;
   background: transparent;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #8c3b3b;
   cursor: pointer;
-  padding: 0.2rem 0.4rem;
+  padding: 0.15rem 0.35rem;
 }
 
 .review-delete-btn:hover {
@@ -2308,25 +2335,30 @@ a:focus-visible {
   background-color: rgba(255, 255, 255, 0.88);
   border: 1.5px dashed var(--sage);
   border-radius: var(--radius-md);
-  padding: 2rem 1.5rem;
+  padding: 1.25rem 1.1rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .review-empty-title {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--sage-deep);
 }
 
 .review-empty-sub {
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  max-width: 440px;
+  max-width: 400px;
+}
+
+.review-empty-card .btn {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.84rem;
 }
 
 /* =========================================================
@@ -3626,9 +3658,12 @@ a:focus-visible {
 
   .products-section,
   .steps-section,
-  .reviews-section,
   .order-section {
     padding: 3.15rem 0;
+  }
+
+  .reviews-section {
+    padding: 2.25rem 0 2.5rem;
   }
 
   .reviews-summary-bar,

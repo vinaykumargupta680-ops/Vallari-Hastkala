@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Scroll-Spy for Side Navigation Section Links
   const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');
-  const trackedSections = ['top', 'products', 'how-ordering-works', 'about', 'reviews', 'custom-order']
+  const trackedSections = ['top', 'products', 'how-ordering-works', 'about', 'custom-order', 'reviews']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
