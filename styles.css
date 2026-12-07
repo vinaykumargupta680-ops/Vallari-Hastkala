@@ -292,6 +292,38 @@ p {
   }
 }
 
+@keyframes stampSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tagSwing {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes burstPetal {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -32px))) scale(1.1) rotate(var(--brot, 90deg));
+  }
+}
+
 @keyframes bloomFloatSpin {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
@@ -1884,7 +1916,41 @@ a:focus-visible {
   gap: 1rem;
 }
 
+.about-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.65rem;
+}
+
+.studio-stamp-seal {
+  position: absolute;
+  top: -12px;
+  right: -22px;
+  width: 78px;
+  height: 78px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(47, 59, 47, 0.12));
+  animation: stampSpin 24s linear infinite;
+}
+
+.studio-seal-text {
+  font-family: var(--font-body);
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--sage-deep);
+}
+
+.studio-seal-center {
+  font-size: 20px;
+  fill: var(--sage-deep);
+}
+
 .about-logo-badge {
+  position: relative;
   background-color: var(--bg-card);
   border: 1px solid rgba(156, 175, 136, 0.55);
   border-radius: var(--radius-md);
@@ -1998,6 +2064,287 @@ a:focus-visible {
 .order-card.is-highlighted {
   border-color: var(--sage-deep);
   box-shadow: 0 0 0 4px rgba(156, 175, 136, 0.35), var(--shadow-hover);
+}
+
+/* Interactive Custom Gift Tag & Colour Studio */
+.craft-studio-box {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.35rem;
+  align-items: center;
+  padding: 1.25rem;
+  margin-bottom: 1.65rem;
+  background: linear-gradient(145deg, #FBF8EC 0%, #F4EFE0 100%);
+  border: 1px dashed var(--sage);
+  border-radius: var(--radius-md);
+}
+
+.craft-tag-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+}
+
+.craft-tag-pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--sage-deep);
+  box-shadow: 0 2px 6px rgba(47, 59, 47, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+.craft-tag-pin::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 1.5px;
+  height: 18px;
+  background-color: var(--sage);
+  transform: translateX(-50%);
+}
+
+.craft-tag-card {
+  position: relative;
+  width: 100%;
+  max-width: 230px;
+  margin-top: 10px;
+  padding: 1.35rem 1rem 1.05rem;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--studio-accent, var(--sage-deep));
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(47, 59, 47, 0.1);
+  transform-origin: top center;
+  animation: tagSwing 5.5s ease-in-out infinite;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.craft-tag-card.is-nudge {
+  transform: scale(1.03) rotate(2deg);
+}
+
+.craft-tag-hole {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bg-ivory);
+  border: 1.5px solid var(--studio-accent, var(--sage-deep));
+}
+
+.craft-tag-bow {
+  width: 62px;
+  height: 32px;
+  margin: 0 auto 0.25rem;
+  display: block;
+}
+
+.craft-tag-kicker {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.craft-tag-name {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--studio-accent, var(--sage-deep));
+  margin: 0.2rem 0 0.25rem;
+  word-break: break-word;
+  transition: color 0.25s ease;
+}
+
+.craft-tag-item {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.55rem;
+}
+
+.craft-tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.craft-tag-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background-color: var(--studio-tint, var(--sage-pale));
+  color: var(--studio-accent, var(--sage-deep));
+  border: 1px solid rgba(79, 107, 79, 0.2);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.craft-tag-pill-soft {
+  background-color: var(--bg-ivory);
+  color: var(--text-muted);
+}
+
+.craft-studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.studio-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage-deep);
+}
+
+.studio-title {
+  font-size: 1.12rem;
+  margin: 0.1rem 0 0;
+}
+
+.studio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.studio-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.shade-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.shade-swatch {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 50%;
+  border: 2px solid rgba(156, 175, 136, 0.65);
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shade-swatch span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.shade-swatch:hover {
+  transform: scale(1.12);
+}
+
+.shade-swatch.is-active {
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(156, 175, 136, 0.35);
+  transform: scale(1.08);
+}
+
+.occasion-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.occasion-chip {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background-color: var(--bg-card);
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.occasion-chip:hover {
+  background-color: var(--sage-pale);
+  transform: translateY(-1px);
+}
+
+.occasion-chip.is-active {
+  background-color: var(--sage-deep);
+  color: var(--bg-ivory);
+  border-color: var(--sage-deep);
+}
+
+.studio-inline-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.studio-tag-input {
+  flex: 1;
+  min-width: 170px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-dark);
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--sage);
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.78rem;
+}
+
+.studio-tag-input:focus {
+  outline: none;
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(156, 175, 136, 0.24);
+}
+
+.studio-apply-btn {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--bg-ivory);
+  background-color: var(--sage-deep);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.56rem 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.studio-apply-btn:hover {
+  background-color: var(--sage-deep-hover);
+  transform: translateY(-1px);
+}
+
+/* Tactile Floral Micro-Burst Particles */
+.floral-burst-petal {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  user-select: none;
+  animation: burstPetal 0.65s var(--ease-out-expo) forwards;
 }
 
 .order-form {
@@ -2848,6 +3195,11 @@ a:focus-visible {
   .ambient-petal {
     display: none;
   }
+
+  .studio-stamp-seal,
+  .craft-tag-card {
+    animation: none;
+  }
 }
 
 /* =========================================================
@@ -3085,6 +3437,22 @@ a:focus-visible {
 
   .about-card {
     padding: 1.25rem;
+  }
+
+  .studio-stamp-seal {
+    width: 64px;
+    height: 64px;
+    right: -12px;
+    top: -10px;
+  }
+
+  .craft-studio-box {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .studio-apply-btn {
+    width: 100%;
   }
 
   .order-card {

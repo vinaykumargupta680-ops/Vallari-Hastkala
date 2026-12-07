@@ -104,6 +104,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 2d. Tactile Floral Micro-Burst on Likes, Cart & Studio Taps
+  const burstSymbols = ['✿', '❀', '❁'];
+  function spawnFloralBurst(originEl, customColor) {
+    if (prefersReducedMotion || !originEl) return;
+    const rect = originEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const palette = customColor
+      ? [customColor, '#4F6B4F', '#D98E7E']
+      : ['#4F6B4F', '#9CAF88', '#D98E7E', '#D8A45C'];
+
+    for (let i = 0; i < 6; i += 1) {
+      const petal = document.createElement('span');
+      petal.className = 'floral-burst-petal';
+      petal.textContent = burstSymbols[i % burstSymbols.length];
+      petal.style.left = `${cx}px`;
+      petal.style.top = `${cy}px`;
+      petal.style.color = palette[i % palette.length];
+      const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+      const dist = 26 + Math.random() * 18;
+      petal.style.setProperty('--bx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      petal.style.setProperty('--by', `${(Math.sin(angle) * dist - 10).toFixed(1)}px`);
+      petal.style.setProperty('--brot', `${Math.round(Math.random() * 180 - 90)}deg`);
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 680);
+    }
+  }
+
   // 3. Repeatable Top-to-Bottom & Bottom-to-Top Scroll-Reveal Animations
   const revealElements = Array.from(document.querySelectorAll('.reveal'));
   const heroSectionEl = document.querySelector('.hero-section');
@@ -456,6 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           likedIds.push(id);
           showToast(`Liked ${item.name}`);
+          spawnFloralBurst(likeBtn, '#C96B7E');
         }
         saveJson(STORAGE_KEYS.likes, likedIds);
         syncCardsAndBadges();
@@ -476,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncCardsAndBadges();
         bumpBadges('.js-cart-count');
         showToast(`Added ${item.name} to cart`);
+        spawnFloralBurst(cartBtn);
         if (bagDrawer && bagDrawer.classList.contains('is-open')) renderDrawer();
       });
     }
@@ -838,6 +868,7 @@ document.addEventListener('DOMContentLoaded', () => {
       syncCardsAndBadges();
       bumpBadges('.js-cart-count');
       showToast(`Added ${activeLightboxProduct.name} to cart`);
+      spawnFloralBurst(lightboxAddCart);
     });
   }
 
@@ -859,6 +890,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function focusOrderForm(giftType, detailsText) {
     if (giftSelect && giftType) {
       giftSelect.value = giftType;
+      syncStudioPreview();
     }
     if (detailsField && detailsText) {
       detailsField.value = detailsText;
@@ -902,6 +934,120 @@ document.addEventListener('DOMContentLoaded', () => {
       focusOrderForm(selectedGift, nextText);
     });
   });
+
+  // 9b. Interactive Custom Gift Tag & Colour Studio
+  const craftStudio = document.getElementById('craft-studio');
+  const craftTagCard = document.getElementById('craft-tag-card');
+  const studioPreviewName = document.getElementById('studio-preview-name');
+  const studioPreviewItem = document.getElementById('studio-preview-item');
+  const studioPreviewShade = document.getElementById('studio-preview-shade');
+  const studioPreviewOccasion = document.getElementById('studio-preview-occasion');
+  const studioTagInput = document.getElementById('studio-tag-name');
+  const applyStudioBtn = document.getElementById('apply-studio-btn');
+  const shadeSwatches = document.querySelectorAll('.shade-swatch[data-shade]');
+  const occasionChips = document.querySelectorAll('.occasion-chip[data-occasion]');
+  const customerNameInput = document.getElementById('customer-name');
+
+  let studioState = {
+    shade: 'Sage & Ivory',
+    occasion: 'Birthday',
+    tagName: '',
+    touched: false,
+  };
+
+  function nudgeTagPreview() {
+    if (!craftTagCard || prefersReducedMotion) return;
+    craftTagCard.classList.remove('is-nudge');
+    void craftTagCard.offsetWidth;
+    craftTagCard.classList.add('is-nudge');
+    setTimeout(() => craftTagCard.classList.remove('is-nudge'), 260);
+  }
+
+  function syncStudioPreview() {
+    const fallbackName =
+      customerNameInput && customerNameInput.value.trim()
+        ? customerNameInput.value.trim()
+        : 'Someone Special';
+    if (studioPreviewName) {
+      studioPreviewName.textContent = studioState.tagName || fallbackName;
+    }
+    if (studioPreviewItem && giftSelect) {
+      studioPreviewItem.textContent = giftSelect.value;
+    }
+    if (studioPreviewShade) {
+      studioPreviewShade.textContent = studioState.shade;
+    }
+    if (studioPreviewOccasion) {
+      studioPreviewOccasion.textContent = studioState.occasion;
+    }
+  }
+
+  shadeSwatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      shadeSwatches.forEach((s) => s.classList.remove('is-active'));
+      swatch.classList.add('is-active');
+      const shade = swatch.getAttribute('data-shade') || 'Sage & Ivory';
+      const accent = swatch.getAttribute('data-accent') || '#4F6B4F';
+      const tint = swatch.getAttribute('data-tint') || '#E3EAD9';
+      studioState.shade = shade;
+      studioState.touched = true;
+      if (craftStudio) {
+        craftStudio.style.setProperty('--studio-accent', accent);
+        craftStudio.style.setProperty('--studio-tint', tint);
+      }
+      syncStudioPreview();
+      nudgeTagPreview();
+      spawnFloralBurst(swatch, accent);
+    });
+  });
+
+  occasionChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      occasionChips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      studioState.occasion = chip.getAttribute('data-occasion') || 'Birthday';
+      studioState.touched = true;
+      syncStudioPreview();
+      nudgeTagPreview();
+    });
+  });
+
+  if (studioTagInput) {
+    studioTagInput.addEventListener('input', () => {
+      studioState.tagName = studioTagInput.value.trim();
+      studioState.touched = true;
+      syncStudioPreview();
+    });
+  }
+
+  if (customerNameInput) {
+    customerNameInput.addEventListener('input', syncStudioPreview);
+  }
+
+  if (giftSelect) {
+    giftSelect.addEventListener('change', () => {
+      syncStudioPreview();
+      nudgeTagPreview();
+    });
+  }
+
+  if (applyStudioBtn && detailsField) {
+    applyStudioBtn.addEventListener('click', () => {
+      const tagLabel = studioState.tagName || 'Optional / Same as buyer';
+      const designSummary = `Design Preferences -> Shade: ${studioState.shade} | Occasion: ${studioState.occasion} | Tag Name: ${tagLabel}`;
+      const existingLines = detailsField.value
+        .split('\n')
+        .filter((line) => !line.startsWith('Design Preferences ->'));
+      const prefix = existingLines.join('\n').trim();
+      detailsField.value = prefix ? `${prefix}\n${designSummary}` : `${designSummary}\n`;
+      studioState.touched = true;
+      showToast('Custom tag design added to details');
+      spawnFloralBurst(applyStudioBtn);
+      detailsField.focus({ preventScroll: true });
+    });
+  }
+
+  syncStudioPreview();
 
   // 10. Custom order form submission -> Formatted WhatsApp message
   const orderForm = document.getElementById('custom-order-form');
@@ -949,6 +1095,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     messageLines.push(`Details: ${details}`);
+    if (studioState.touched && !details.includes('Design Preferences ->')) {
+      messageLines.push(
+        `Preferred Shade: ${studioState.shade} | Occasion: ${studioState.occasion}${
+          studioState.tagName ? ` | Tag Name: ${studioState.tagName}` : ''
+        }`
+      );
+    }
 
     const formattedMessage = messageLines.join('\n');
     const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
