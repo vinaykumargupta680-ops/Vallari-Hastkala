@@ -2041,7 +2041,296 @@ a:focus-visible {
 }
 
 /* =========================================================
-   5. Custom Order Form Section
+   5. Customer Reviews & Write a Review Section
+   ========================================================= */
+.reviews-section {
+  padding: 4.5rem 0;
+  background-color: rgba(227, 234, 217, 0.52);
+  border-bottom: 1px solid rgba(156, 175, 136, 0.45);
+}
+
+.reviews-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1.65rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.reviews-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.reviews-score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--sage-deep);
+  color: var(--bg-ivory);
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.reviews-summary-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text-dark);
+}
+
+.reviews-summary-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.review-form-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--sage);
+  border-top: 4px solid var(--sage-deep);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-soft);
+  animation: fadeSlideUp 0.35s var(--ease-out-expo);
+}
+
+.review-form-card[hidden] {
+  display: none;
+}
+
+.review-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.review-form-title {
+  font-size: 1.32rem;
+  margin-bottom: 0.2rem;
+}
+
+.review-form-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.review-form-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--sage);
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.review-form-close:hover {
+  background-color: var(--sage-pale);
+  transform: rotate(90deg);
+}
+
+.review-star-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.star-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.star-rating-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.star-pick-btn {
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0.22rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #D2D9CA;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out-expo), color 0.18s ease;
+}
+
+.star-pick-btn.is-active,
+.star-pick-btn.is-hover {
+  color: #D89A32;
+}
+
+.star-pick-btn:hover {
+  transform: scale(1.16);
+}
+
+.star-rating-caption {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sage-deep);
+}
+
+.review-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.review-success-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--sage-deep);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  animation: fadeSlideUp 0.35s var(--ease-out-expo);
+}
+
+.review-success-box[hidden] {
+  display: none;
+}
+
+.review-success-text {
+  font-size: 0.94rem;
+  color: var(--text-dark);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.review-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 1.3rem 1.35rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  animation: fadeSlideUp 0.45s var(--ease-out-expo);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.review-stars {
+  color: #D89A32;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.review-item-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sage-deep);
+  background-color: var(--sage-pale);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.review-card-text {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.review-card-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(156, 175, 136, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.review-author-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--sage-deep);
+}
+
+.review-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.review-delete-btn {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8c3b3b;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.review-delete-btn:hover {
+  text-decoration: underline;
+}
+
+.review-empty-card {
+  grid-column: 1 / -1;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1.5px dashed var(--sage);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.review-empty-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--sage-deep);
+}
+
+.review-empty-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 440px;
+}
+
+/* =========================================================
+   6. Custom Order Form Section
    ========================================================= */
 .order-section {
   padding: 4.75rem 0;
@@ -3337,8 +3626,23 @@ a:focus-visible {
 
   .products-section,
   .steps-section,
+  .reviews-section,
   .order-section {
     padding: 3.15rem 0;
+  }
+
+  .reviews-summary-bar,
+  .review-success-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form-card {
+    padding: 1.25rem;
   }
 
   .category-header {

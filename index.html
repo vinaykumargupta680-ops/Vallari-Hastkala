@@ -129,6 +129,10 @@
             <span>About seller</span>
             <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
           </a>
+          <a href="#reviews" class="side-link" data-section-link="reviews">
+            <span>Reviews</span>
+            <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
           <a href="#custom-order" class="side-link" data-section-link="custom-order">
             <span>Custom order</span>
             <span class="side-link-arrow" aria-hidden="true">&rarr;</span>
@@ -974,7 +978,108 @@
         </div>
       </section>
 
-      <!-- 5. Custom Order Form Section -->
+      <!-- 5. Customer Reviews & Write a Review Section -->
+      <section class="reviews-section" id="reviews">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Customer Love</span>
+            <h2 class="section-title">Customer reviews</h2>
+            <p class="section-subtitle">
+              Share your feedback on our handmade pieces or read notes from happy gift recipients.
+            </p>
+          </div>
+
+          <div class="reviews-summary-bar reveal reveal-zoom">
+            <div class="reviews-summary-left">
+              <span class="reviews-score-badge" id="reviews-avg-score">5.0 &#9733;</span>
+              <div>
+                <p class="reviews-summary-title" id="reviews-count-text">No reviews yet</p>
+                <p class="reviews-summary-sub">Be the first to share your Vallari Hastkala experience</p>
+              </div>
+            </div>
+            <button type="button" id="toggle-review-form-btn" class="btn btn-primary btn-shine">
+              &#9998; Write a Review
+            </button>
+          </div>
+
+          <!-- Write a Review Composer -->
+          <div id="review-form-card" class="review-form-card" hidden>
+            <div class="review-form-header">
+              <div>
+                <h3 class="review-form-title">Write a review</h3>
+                <p class="review-form-sub">Tell others how your handmade gift turned out.</p>
+              </div>
+              <button type="button" id="close-review-form-btn" class="review-form-close" aria-label="Close review form">
+                &times;
+              </button>
+            </div>
+
+            <form id="write-review-form" class="order-form" novalidate>
+              <div class="form-group">
+                <span class="review-star-label">Your rating <span class="required-mark">*</span></span>
+                <div class="star-rating-row">
+                  <div class="star-rating-picker" id="star-rating-picker" role="radiogroup" aria-label="Star rating">
+                    <button type="button" class="star-pick-btn is-active" data-star="1" aria-label="1 star">&#9733;</button>
+                    <button type="button" class="star-pick-btn is-active" data-star="2" aria-label="2 stars">&#9733;</button>
+                    <button type="button" class="star-pick-btn is-active" data-star="3" aria-label="3 stars">&#9733;</button>
+                    <button type="button" class="star-pick-btn is-active" data-star="4" aria-label="4 stars">&#9733;</button>
+                    <button type="button" class="star-pick-btn is-active" data-star="5" aria-label="5 stars">&#9733;</button>
+                  </div>
+                  <span id="star-rating-caption" class="star-rating-caption">5 / 5 · Loved it!</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="review-author">Your name <span class="required-mark">*</span></label>
+                  <input type="text" id="review-author" maxlength="40" placeholder="Enter your name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="review-item">Item ordered <span class="required-mark">*</span></label>
+                  <select id="review-item" required>
+                    <option value="Key Chain">Key Chain</option>
+                    <option value="Hair Clip">Hair Clip</option>
+                    <option value="Hair Claws">Hair Claws</option>
+                    <option value="Flower Bouquet">Flower Bouquet</option>
+                    <option value="Table Lamp">Table Lamp</option>
+                    <option value="Pen Stand">Pen Stand</option>
+                    <option value="Teddy">Teddy</option>
+                    <option value="Custom Order">Custom Gift / Combo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="review-message">Your review <span class="required-mark">*</span></label>
+                <textarea id="review-message" rows="3" maxlength="360"
+                  placeholder="Share what you liked about the quality, colours, or packaging..." required></textarea>
+              </div>
+
+              <div id="review-error" class="form-error" role="alert" hidden></div>
+
+              <div class="review-form-actions">
+                <button type="submit" class="btn btn-primary btn-shine">Post Review</button>
+                <button type="button" id="cancel-review-btn" class="btn btn-secondary">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Confirmation Banner after Posting -->
+          <div id="review-success-box" class="review-success-box" hidden>
+            <p class="review-success-text">
+              <strong>Thank you!</strong> Your review is displayed below. Want Anshi to see it directly too?
+            </p>
+            <a id="review-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Share Review on WhatsApp
+            </a>
+          </div>
+
+          <div id="reviews-grid" class="reviews-grid reveal"></div>
+        </div>
+      </section>
+
+      <!-- 6. Custom Order Form Section -->
       <section class="order-section" id="custom-order">
         <div class="container order-container">
           <div class="section-header reveal">

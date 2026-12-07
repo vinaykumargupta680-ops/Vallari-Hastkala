@@ -14,6 +14,7 @@ const SITE_CONFIG = {
 const STORAGE_KEYS = {
   cart: 'vallari_cart_v1',
   likes: 'vallari_likes_v1',
+  reviews: 'vallari_reviews_v1',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -353,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Scroll-Spy for Side Navigation Section Links
   const sectionLinks = document.querySelectorAll('.side-link[data-section-link]');
-  const trackedSections = ['top', 'products', 'how-ordering-works', 'about', 'custom-order']
+  const trackedSections = ['top', 'products', 'how-ordering-works', 'about', 'reviews', 'custom-order']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1057,63 +1058,63 @@ document.addEventListener('DOMContentLoaded', () => {
   const openWhatsappLink = document.getElementById('open-whatsapp-link');
   const copyMessageBtn = document.getElementById('copy-message-btn');
 
-  if (!orderForm) return;
+  if (orderForm) {
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
 
-  orderForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const giftType = giftSelect ? giftSelect.value : 'Handmade keychain';
+      const details = detailsField ? detailsField.value.trim() : '';
 
-    const name = document.getElementById('customer-name').value.trim();
-    const phone = document.getElementById('customer-phone').value.trim();
-    const giftType = giftSelect ? giftSelect.value : 'Handmade keychain';
-    const details = detailsField ? detailsField.value.trim() : '';
-
-    if (!name || !details) {
-      errorBox.textContent =
-        'Please enter your name and order details so we can prepare your WhatsApp message.';
-      errorBox.hidden = false;
-      previewBox.hidden = true;
-      if (!name) {
-        document.getElementById('customer-name').focus();
-      } else {
-        detailsField.focus();
+      if (!name || !details) {
+        errorBox.textContent =
+          'Please enter your name and order details so we can prepare your WhatsApp message.';
+        errorBox.hidden = false;
+        previewBox.hidden = true;
+        if (!name) {
+          document.getElementById('customer-name').focus();
+        } else {
+          detailsField.focus();
+        }
+        return;
       }
-      return;
-    }
 
-    errorBox.hidden = true;
+      errorBox.hidden = true;
 
-    const messageLines = [
-      'Hello Vallari Hastkala!',
-      'I would like to place a custom order:',
-      '',
-      `Name: ${name}`,
-      `Item: ${giftType}`,
-    ];
+      const messageLines = [
+        'Hello Vallari Hastkala!',
+        'I would like to place a custom order:',
+        '',
+        `Name: ${name}`,
+        `Item: ${giftType}`,
+      ];
 
-    if (phone) {
-      messageLines.push(`Phone: ${phone}`);
-    }
+      if (phone) {
+        messageLines.push(`Phone: ${phone}`);
+      }
 
-    messageLines.push(`Details: ${details}`);
-    if (studioState.touched && !details.includes('Design Preferences ->')) {
-      messageLines.push(
-        `Preferred Shade: ${studioState.shade} | Occasion: ${studioState.occasion}${
-          studioState.tagName ? ` | Tag Name: ${studioState.tagName}` : ''
-        }`
-      );
-    }
+      messageLines.push(`Details: ${details}`);
+      if (studioState.touched && !details.includes('Design Preferences ->')) {
+        messageLines.push(
+          `Preferred Shade: ${studioState.shade} | Occasion: ${studioState.occasion}${
+            studioState.tagName ? ` | Tag Name: ${studioState.tagName}` : ''
+          }`
+        );
+      }
 
-    const formattedMessage = messageLines.join('\n');
-    const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-      formattedMessage
-    )}`;
+      const formattedMessage = messageLines.join('\n');
+      const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        formattedMessage
+      )}`;
 
-    previewText.textContent = formattedMessage;
-    openWhatsappLink.setAttribute('href', whatsappUrl);
-    previewBox.hidden = false;
+      previewText.textContent = formattedMessage;
+      openWhatsappLink.setAttribute('href', whatsappUrl);
+      previewBox.hidden = false;
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  });
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
 
   // 11. Copy message helper
   if (copyMessageBtn) {
@@ -1133,4 +1134,242 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 12. Customer Reviews & Write a Review
+  const toggleReviewBtn = document.getElementById('toggle-review-form-btn');
+  const closeReviewBtn = document.getElementById('close-review-form-btn');
+  const cancelReviewBtn = document.getElementById('cancel-review-btn');
+  const reviewFormCard = document.getElementById('review-form-card');
+  const writeReviewForm = document.getElementById('write-review-form');
+  const reviewAuthorInput = document.getElementById('review-author');
+  const reviewItemSelect = document.getElementById('review-item');
+  const reviewMessageInput = document.getElementById('review-message');
+  const reviewErrorBox = document.getElementById('review-error');
+  const reviewSuccessBox = document.getElementById('review-success-box');
+  const reviewWhatsappShare = document.getElementById('review-whatsapp-share');
+  const reviewsGrid = document.getElementById('reviews-grid');
+  const reviewsAvgScore = document.getElementById('reviews-avg-score');
+  const reviewsCountText = document.getElementById('reviews-count-text');
+  const starButtons = Array.from(document.querySelectorAll('.star-pick-btn[data-star]'));
+  const starCaption = document.getElementById('star-rating-caption');
+
+  let savedReviews = loadJson(STORAGE_KEYS.reviews, []);
+  if (!Array.isArray(savedReviews)) savedReviews = [];
+  let selectedRating = 5;
+
+  const ratingLabels = {
+    1: '1 / 5 · Needs improvement',
+    2: '2 / 5 · Fair',
+    3: '3 / 5 · Good',
+    4: '4 / 5 · Really liked it!',
+    5: '5 / 5 · Loved it!',
+  };
+
+  function paintStars(activeCount, hoverCount = 0) {
+    const highlightUpTo = hoverCount || activeCount;
+    starButtons.forEach((btn) => {
+      const val = Number(btn.getAttribute('data-star') || 0);
+      btn.classList.toggle('is-active', val <= activeCount);
+      btn.classList.toggle('is-hover', hoverCount > 0 && val <= hoverCount);
+    });
+    if (starCaption) {
+      starCaption.textContent = ratingLabels[highlightUpTo] || `${highlightUpTo} / 5`;
+    }
+  }
+
+  starButtons.forEach((btn) => {
+    const val = Number(btn.getAttribute('data-star') || 5);
+    btn.addEventListener('mouseenter', () => paintStars(selectedRating, val));
+    btn.addEventListener('mouseleave', () => paintStars(selectedRating, 0));
+    btn.addEventListener('click', () => {
+      selectedRating = val;
+      paintStars(selectedRating, 0);
+      spawnFloralBurst(btn, '#D89A32');
+    });
+  });
+
+  function openReviewComposer() {
+    if (!reviewFormCard) return;
+    reviewFormCard.hidden = false;
+    if (toggleReviewBtn) toggleReviewBtn.textContent = 'Hide Review Form';
+    reviewFormCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (reviewAuthorInput) {
+      setTimeout(() => reviewAuthorInput.focus({ preventScroll: true }), 260);
+    }
+  }
+
+  function closeReviewComposer() {
+    if (!reviewFormCard) return;
+    reviewFormCard.hidden = true;
+    if (toggleReviewBtn) toggleReviewBtn.textContent = '✎ Write a Review';
+    if (reviewErrorBox) reviewErrorBox.hidden = true;
+  }
+
+  if (toggleReviewBtn) {
+    toggleReviewBtn.addEventListener('click', () => {
+      if (reviewFormCard && reviewFormCard.hidden) {
+        openReviewComposer();
+      } else {
+        closeReviewComposer();
+      }
+    });
+  }
+  if (closeReviewBtn) closeReviewBtn.addEventListener('click', closeReviewComposer);
+  if (cancelReviewBtn) cancelReviewBtn.addEventListener('click', closeReviewComposer);
+
+  function renderReviews() {
+    if (!reviewsGrid) return;
+    reviewsGrid.innerHTML = '';
+
+    if (savedReviews.length === 0) {
+      if (reviewsAvgScore) reviewsAvgScore.textContent = '5.0 ★';
+      if (reviewsCountText) reviewsCountText.textContent = 'No reviews yet';
+
+      const emptyCard = document.createElement('div');
+      emptyCard.className = 'review-empty-card';
+
+      const emptyTitle = document.createElement('p');
+      emptyTitle.className = 'review-empty-title';
+      emptyTitle.textContent = 'No reviews posted yet';
+
+      const emptySub = document.createElement('p');
+      emptySub.className = 'review-empty-sub';
+      emptySub.textContent =
+        'Ordered a keychain, hair clip, bouquet, or lamp from Vallari Hastkala? Share your thoughts with us!';
+
+      const emptyBtn = document.createElement('button');
+      emptyBtn.type = 'button';
+      emptyBtn.className = 'btn btn-secondary';
+      emptyBtn.textContent = 'Write the first review';
+      emptyBtn.addEventListener('click', openReviewComposer);
+
+      emptyCard.append(emptyTitle, emptySub, emptyBtn);
+      reviewsGrid.appendChild(emptyCard);
+      return;
+    }
+
+    const totalScore = savedReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0);
+    const avg = (totalScore / savedReviews.length).toFixed(1);
+    if (reviewsAvgScore) reviewsAvgScore.textContent = `${avg} ★`;
+    if (reviewsCountText) {
+      reviewsCountText.textContent = `${savedReviews.length} customer ${
+        savedReviews.length === 1 ? 'review' : 'reviews'
+      }`;
+    }
+
+    savedReviews.forEach((rev) => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+
+      const top = document.createElement('div');
+      top.className = 'review-card-top';
+
+      const starsEl = document.createElement('span');
+      starsEl.className = 'review-stars';
+      const starCount = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+      starsEl.setAttribute('aria-label', `${starCount} out of 5 stars`);
+      starsEl.textContent = '★'.repeat(starCount) + '☆'.repeat(5 - starCount);
+
+      const itemEl = document.createElement('span');
+      itemEl.className = 'review-item-pill';
+      itemEl.textContent = rev.item || 'Handmade Gift';
+
+      top.append(starsEl, itemEl);
+
+      const msgEl = document.createElement('p');
+      msgEl.className = 'review-card-text';
+      msgEl.textContent = `"${rev.message}"`;
+
+      const footer = document.createElement('div');
+      footer.className = 'review-card-footer';
+
+      const metaLeft = document.createElement('div');
+      const authorEl = document.createElement('span');
+      authorEl.className = 'review-author-name';
+      authorEl.textContent = rev.author || 'Customer';
+
+      const dateEl = document.createElement('span');
+      dateEl.className = 'review-date';
+      dateEl.textContent = rev.date ? ` · ${rev.date}` : '';
+
+      metaLeft.append(authorEl, dateEl);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'review-delete-btn';
+      delBtn.textContent = 'Remove';
+      delBtn.addEventListener('click', () => {
+        savedReviews = savedReviews.filter((r) => r.id !== rev.id);
+        saveJson(STORAGE_KEYS.reviews, savedReviews);
+        renderReviews();
+        showToast('Review removed');
+      });
+
+      footer.append(metaLeft, delBtn);
+      card.append(top, msgEl, footer);
+      reviewsGrid.appendChild(card);
+    });
+  }
+
+  if (writeReviewForm) {
+    writeReviewForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const author = reviewAuthorInput ? reviewAuthorInput.value.trim() : '';
+      const item = reviewItemSelect ? reviewItemSelect.value : 'Handmade Gift';
+      const message = reviewMessageInput ? reviewMessageInput.value.trim() : '';
+
+      if (!author || !message) {
+        if (reviewErrorBox) {
+          reviewErrorBox.textContent = 'Please enter your name and write a short review before posting.';
+          reviewErrorBox.hidden = false;
+        }
+        if (!author && reviewAuthorInput) reviewAuthorInput.focus();
+        else if (reviewMessageInput) reviewMessageInput.focus();
+        return;
+      }
+
+      if (reviewErrorBox) reviewErrorBox.hidden = true;
+
+      const todayStr = new Date().toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+
+      const newReview = {
+        id: `rev-${Date.now()}`,
+        author,
+        item,
+        rating: selectedRating,
+        message,
+        date: todayStr,
+      };
+
+      savedReviews.unshift(newReview);
+      saveJson(STORAGE_KEYS.reviews, savedReviews);
+      renderReviews();
+      scheduleScrollReveals();
+
+      const submitBtn = writeReviewForm.querySelector('button[type="submit"]');
+      spawnFloralBurst(submitBtn || toggleReviewBtn, '#D89A32');
+      showToast('Thank you! Your review has been posted.');
+
+      if (reviewWhatsappShare && reviewSuccessBox) {
+        const waReviewMsg = `Hello Vallari Hastkala!\nHere is my ${selectedRating}/5 review for ${item}:\n"${message}"\n- ${author}`;
+        reviewWhatsappShare.setAttribute(
+          'href',
+          `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waReviewMsg)}`
+        );
+        reviewSuccessBox.hidden = false;
+      }
+
+      writeReviewForm.reset();
+      selectedRating = 5;
+      paintStars(5, 0);
+      closeReviewComposer();
+    });
+  }
+
+  paintStars(selectedRating, 0);
+  renderReviews();
 });
