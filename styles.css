@@ -2050,7 +2050,7 @@ a:focus-visible {
 }
 
 .reviews-container {
-  max-width: 720px;
+  max-width: 620px;
 }
 
 .reviews-section .section-header {
@@ -2365,11 +2365,24 @@ a:focus-visible {
    6. Custom Order Form Section
    ========================================================= */
 .order-section {
-  padding: 4.75rem 0;
+  padding: 2.75rem 0 3rem;
 }
 
 .order-container {
-  max-width: 720px;
+  max-width: 620px;
+}
+
+.order-section .section-header {
+  margin-bottom: 1.15rem;
+}
+
+.order-section .section-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  margin-bottom: 0.3rem;
+}
+
+.order-section .section-subtitle {
+  font-size: 0.92rem;
 }
 
 .order-card {
@@ -2377,7 +2390,7 @@ a:focus-visible {
   border: 1px solid var(--sage);
   border-top: 4px solid var(--sage-deep);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
+  padding: 1.35rem 1.45rem;
   box-shadow: var(--shadow-soft);
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -2390,11 +2403,11 @@ a:focus-visible {
 /* Interactive Custom Gift Tag & Colour Studio */
 .craft-studio-box {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 1.35rem;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 1rem;
   align-items: center;
-  padding: 1.25rem;
-  margin-bottom: 1.65rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
   background: linear-gradient(145deg, #FBF8EC 0%, #F4EFE0 100%);
   border: 1px dashed var(--sage);
   border-radius: var(--radius-md);
@@ -2405,12 +2418,12 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 14px;
+  padding-top: 10px;
 }
 
 .craft-tag-pin {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background-color: var(--sage-deep);
   box-shadow: 0 2px 6px rgba(47, 59, 47, 0.25);
@@ -2421,10 +2434,10 @@ a:focus-visible {
 .craft-tag-pin::after {
   content: '';
   position: absolute;
-  top: 8px;
+  top: 7px;
   left: 50%;
   width: 1.5px;
-  height: 18px;
+  height: 14px;
   background-color: var(--sage);
   transform: translateX(-50%);
 }
@@ -2432,14 +2445,14 @@ a:focus-visible {
 .craft-tag-card {
   position: relative;
   width: 100%;
-  max-width: 230px;
-  margin-top: 10px;
-  padding: 1.35rem 1rem 1.05rem;
+  max-width: 192px;
+  margin-top: 8px;
+  padding: 1.05rem 0.75rem 0.85rem;
   background-color: var(--bg-card);
   border: 1.5px solid var(--studio-accent, var(--sage-deep));
-  border-radius: 16px;
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 12px 26px rgba(47, 59, 47, 0.1);
+  box-shadow: 0 10px 22px rgba(47, 59, 47, 0.09);
   transform-origin: top center;
   animation: tagSwing 5.5s ease-in-out infinite;
   transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
@@ -2451,26 +2464,26 @@ a:focus-visible {
 
 .craft-tag-hole {
   position: absolute;
-  top: 7px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: var(--bg-ivory);
   border: 1.5px solid var(--studio-accent, var(--sage-deep));
 }
 
 .craft-tag-bow {
-  width: 62px;
-  height: 32px;
-  margin: 0 auto 0.25rem;
+  width: 50px;
+  height: 26px;
+  margin: 0 auto 0.2rem;
   display: block;
 }
 
 .craft-tag-kicker {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2479,33 +2492,33 @@ a:focus-visible {
 
 .craft-tag-name {
   font-family: var(--font-heading);
-  font-size: 1.18rem;
+  font-size: 1.02rem;
   font-weight: 700;
   font-style: italic;
   color: var(--studio-accent, var(--sage-deep));
-  margin: 0.2rem 0 0.25rem;
+  margin: 0.16rem 0 0.2rem;
   word-break: break-word;
   transition: color 0.25s ease;
 }
 
 .craft-tag-item {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text-dark);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.45rem;
 }
 
 .craft-tag-pills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .craft-tag-pill {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.18rem 0.58rem;
+  padding: 0.15rem 0.5rem;
   border-radius: 999px;
   background-color: var(--studio-tint, var(--sage-pale));
   color: var(--studio-accent, var(--sage-deep));
@@ -2521,12 +2534,12 @@ a:focus-visible {
 .craft-studio-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.78rem;
+  gap: 0.56rem;
 }
 
 .studio-eyebrow {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2534,18 +2547,18 @@ a:focus-visible {
 }
 
 .studio-title {
-  font-size: 1.12rem;
-  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  margin: 0.05rem 0 0;
 }
 
 .studio-block {
   display: flex;
   flex-direction: column;
-  gap: 0.38rem;
+  gap: 0.3rem;
 }
 
 .studio-label {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -2553,13 +2566,13 @@ a:focus-visible {
 .shade-swatch-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.42rem;
 }
 
 .shade-swatch {
-  width: 34px;
-  height: 34px;
-  padding: 3px;
+  width: 28px;
+  height: 28px;
+  padding: 2.5px;
   border-radius: 50%;
   border: 2px solid rgba(156, 175, 136, 0.65);
   background-color: var(--bg-card);
@@ -2587,18 +2600,18 @@ a:focus-visible {
 .occasion-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.34rem;
 }
 
 .occasion-chip {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-dark);
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
   border-radius: 999px;
-  padding: 0.3rem 0.72rem;
+  padding: 0.24rem 0.62rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -2616,20 +2629,20 @@ a:focus-visible {
 
 .studio-inline-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
 .studio-tag-input {
   flex: 1;
-  min-width: 170px;
+  min-width: 150px;
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-dark);
   background-color: var(--bg-card);
   border: 1.5px solid var(--sage);
   border-radius: var(--radius-sm);
-  padding: 0.52rem 0.78rem;
+  padding: 0.42rem 0.7rem;
 }
 
 .studio-tag-input:focus {
@@ -2640,13 +2653,13 @@ a:focus-visible {
 
 .studio-apply-btn {
   font-family: var(--font-body);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--bg-ivory);
   background-color: var(--sage-deep);
   border: none;
   border-radius: var(--radius-sm);
-  padding: 0.56rem 0.95rem;
+  padding: 0.48rem 0.85rem;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -2786,15 +2799,55 @@ a:focus-visible {
   gap: 0.75rem;
 }
 
+.order-section .order-form {
+  gap: 0.85rem;
+}
+
+.order-section .form-row {
+  gap: 0.85rem;
+}
+
+.order-section .form-group {
+  gap: 0.32rem;
+}
+
+.order-section .form-group label {
+  font-size: 0.88rem;
+}
+
+.order-section .form-group input,
+.order-section .form-group select,
+.order-section .form-group textarea {
+  padding: 0.56rem 0.82rem;
+}
+
+.order-section .form-group textarea {
+  min-height: 76px;
+}
+
+.order-section .field-hint {
+  font-size: 0.78rem;
+}
+
+.order-section .form-actions .btn {
+  padding: 0.72rem 1.35rem;
+  font-size: 0.94rem;
+}
+
 .direct-whatsapp-box {
-  margin-top: 1.75rem;
-  padding-top: 1.5rem;
+  margin-top: 1.1rem;
+  padding-top: 0.95rem;
   border-top: 1px solid rgba(156, 175, 136, 0.45);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+.direct-whatsapp-box .btn {
+  padding: 0.58rem 1.05rem;
+  font-size: 0.86rem;
 }
 
 .direct-whatsapp-text {
