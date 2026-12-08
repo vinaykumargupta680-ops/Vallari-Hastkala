@@ -301,15 +301,6 @@ p {
   }
 }
 
-@keyframes tagSwing {
-  0%, 100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.5deg);
-  }
-}
-
 @keyframes burstPetal {
   0% {
     opacity: 1;
@@ -2365,32 +2356,32 @@ a:focus-visible {
    6. Custom Order Form Section
    ========================================================= */
 .order-section {
-  padding: 2.75rem 0 3rem;
+  padding: 2rem 0 2.35rem;
 }
 
 .order-container {
-  max-width: 620px;
+  max-width: 540px;
 }
 
 .order-section .section-header {
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.9rem;
 }
 
 .order-section .section-title {
-  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-  margin-bottom: 0.3rem;
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  margin-bottom: 0.25rem;
 }
 
 .order-section .section-subtitle {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .order-card {
   background-color: var(--bg-card);
   border: 1px solid var(--sage);
-  border-top: 4px solid var(--sage-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.45rem;
+  border-top: 3px solid var(--sage-deep);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
   box-shadow: var(--shadow-soft);
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -2398,276 +2389,6 @@ a:focus-visible {
 .order-card.is-highlighted {
   border-color: var(--sage-deep);
   box-shadow: 0 0 0 4px rgba(156, 175, 136, 0.35), var(--shadow-hover);
-}
-
-/* Interactive Custom Gift Tag & Colour Studio */
-.craft-studio-box {
-  display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 1rem;
-  margin-bottom: 1.1rem;
-  background: linear-gradient(145deg, #FBF8EC 0%, #F4EFE0 100%);
-  border: 1px dashed var(--sage);
-  border-radius: var(--radius-md);
-}
-
-.craft-tag-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 10px;
-}
-
-.craft-tag-pin {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--sage-deep);
-  box-shadow: 0 2px 6px rgba(47, 59, 47, 0.25);
-  position: relative;
-  z-index: 2;
-}
-
-.craft-tag-pin::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 1.5px;
-  height: 14px;
-  background-color: var(--sage);
-  transform: translateX(-50%);
-}
-
-.craft-tag-card {
-  position: relative;
-  width: 100%;
-  max-width: 192px;
-  margin-top: 8px;
-  padding: 1.05rem 0.75rem 0.85rem;
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--studio-accent, var(--sage-deep));
-  border-radius: 14px;
-  text-align: center;
-  box-shadow: 0 10px 22px rgba(47, 59, 47, 0.09);
-  transform-origin: top center;
-  animation: tagSwing 5.5s ease-in-out infinite;
-  transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
-}
-
-.craft-tag-card.is-nudge {
-  transform: scale(1.03) rotate(2deg);
-}
-
-.craft-tag-hole {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--bg-ivory);
-  border: 1.5px solid var(--studio-accent, var(--sage-deep));
-}
-
-.craft-tag-bow {
-  width: 50px;
-  height: 26px;
-  margin: 0 auto 0.2rem;
-  display: block;
-}
-
-.craft-tag-kicker {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.craft-tag-name {
-  font-family: var(--font-heading);
-  font-size: 1.02rem;
-  font-weight: 700;
-  font-style: italic;
-  color: var(--studio-accent, var(--sage-deep));
-  margin: 0.16rem 0 0.2rem;
-  word-break: break-word;
-  transition: color 0.25s ease;
-}
-
-.craft-tag-item {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  margin-bottom: 0.45rem;
-}
-
-.craft-tag-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem;
-}
-
-.craft-tag-pill {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background-color: var(--studio-tint, var(--sage-pale));
-  color: var(--studio-accent, var(--sage-deep));
-  border: 1px solid rgba(79, 107, 79, 0.2);
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.craft-tag-pill-soft {
-  background-color: var(--bg-ivory);
-  color: var(--text-muted);
-}
-
-.craft-studio-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.56rem;
-}
-
-.studio-eyebrow {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sage-deep);
-}
-
-.studio-title {
-  font-size: 1rem;
-  margin: 0.05rem 0 0;
-}
-
-.studio-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.studio-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.shade-swatch-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.shade-swatch {
-  width: 28px;
-  height: 28px;
-  padding: 2.5px;
-  border-radius: 50%;
-  border: 2px solid rgba(156, 175, 136, 0.65);
-  background-color: var(--bg-card);
-  cursor: pointer;
-  transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.shade-swatch span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-}
-
-.shade-swatch:hover {
-  transform: scale(1.12);
-}
-
-.shade-swatch.is-active {
-  border-color: var(--sage-deep);
-  box-shadow: 0 0 0 3px rgba(156, 175, 136, 0.35);
-  transform: scale(1.08);
-}
-
-.occasion-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.34rem;
-}
-
-.occasion-chip {
-  font-family: var(--font-body);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  background-color: var(--bg-card);
-  border: 1px solid var(--sage);
-  border-radius: 999px;
-  padding: 0.24rem 0.62rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.occasion-chip:hover {
-  background-color: var(--sage-pale);
-  transform: translateY(-1px);
-}
-
-.occasion-chip.is-active {
-  background-color: var(--sage-deep);
-  color: var(--bg-ivory);
-  border-color: var(--sage-deep);
-}
-
-.studio-inline-row {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.studio-tag-input {
-  flex: 1;
-  min-width: 150px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--text-dark);
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--sage);
-  border-radius: var(--radius-sm);
-  padding: 0.42rem 0.7rem;
-}
-
-.studio-tag-input:focus {
-  outline: none;
-  border-color: var(--sage-deep);
-  box-shadow: 0 0 0 3px rgba(156, 175, 136, 0.24);
-}
-
-.studio-apply-btn {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--bg-ivory);
-  background-color: var(--sage-deep);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 0.48rem 0.85rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.studio-apply-btn:hover {
-  background-color: var(--sage-deep-hover);
-  transform: translateY(-1px);
 }
 
 /* Tactile Floral Micro-Burst Particles */
@@ -2800,54 +2521,46 @@ a:focus-visible {
 }
 
 .order-section .order-form {
-  gap: 0.85rem;
+  gap: 0.72rem;
 }
 
 .order-section .form-row {
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .order-section .form-group {
-  gap: 0.32rem;
+  gap: 0.25rem;
 }
 
 .order-section .form-group label {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
 }
 
 .order-section .form-group input,
 .order-section .form-group select,
 .order-section .form-group textarea {
-  padding: 0.56rem 0.82rem;
+  padding: 0.5rem 0.75rem;
 }
 
 .order-section .form-group textarea {
-  min-height: 76px;
-}
-
-.order-section .field-hint {
-  font-size: 0.78rem;
+  min-height: 62px;
 }
 
 .order-section .form-actions .btn {
-  padding: 0.72rem 1.35rem;
-  font-size: 0.94rem;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
 }
 
 .direct-whatsapp-box {
-  margin-top: 1.1rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid rgba(156, 175, 136, 0.45);
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(156, 175, 136, 0.4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.direct-whatsapp-box .btn {
-  padding: 0.58rem 1.05rem;
-  font-size: 0.86rem;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
 }
 
 .direct-whatsapp-text {
@@ -3570,8 +3283,7 @@ a:focus-visible {
     display: none;
   }
 
-  .studio-stamp-seal,
-  .craft-tag-card {
+  .studio-stamp-seal {
     animation: none;
   }
 }
@@ -3838,17 +3550,8 @@ a:focus-visible {
     top: -10px;
   }
 
-  .craft-studio-box {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-  }
-
-  .studio-apply-btn {
-    width: 100%;
-  }
-
   .order-card {
-    padding: 1.35rem;
+    padding: 1.1rem;
   }
 
   .direct-whatsapp-box {

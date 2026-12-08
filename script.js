@@ -891,7 +891,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function focusOrderForm(giftType, detailsText) {
     if (giftSelect && giftType) {
       giftSelect.value = giftType;
-      syncStudioPreview();
     }
     if (detailsField && detailsText) {
       detailsField.value = detailsText;
@@ -935,120 +934,6 @@ document.addEventListener('DOMContentLoaded', () => {
       focusOrderForm(selectedGift, nextText);
     });
   });
-
-  // 9b. Interactive Custom Gift Tag & Colour Studio
-  const craftStudio = document.getElementById('craft-studio');
-  const craftTagCard = document.getElementById('craft-tag-card');
-  const studioPreviewName = document.getElementById('studio-preview-name');
-  const studioPreviewItem = document.getElementById('studio-preview-item');
-  const studioPreviewShade = document.getElementById('studio-preview-shade');
-  const studioPreviewOccasion = document.getElementById('studio-preview-occasion');
-  const studioTagInput = document.getElementById('studio-tag-name');
-  const applyStudioBtn = document.getElementById('apply-studio-btn');
-  const shadeSwatches = document.querySelectorAll('.shade-swatch[data-shade]');
-  const occasionChips = document.querySelectorAll('.occasion-chip[data-occasion]');
-  const customerNameInput = document.getElementById('customer-name');
-
-  let studioState = {
-    shade: 'Sage & Ivory',
-    occasion: 'Birthday',
-    tagName: '',
-    touched: false,
-  };
-
-  function nudgeTagPreview() {
-    if (!craftTagCard || prefersReducedMotion) return;
-    craftTagCard.classList.remove('is-nudge');
-    void craftTagCard.offsetWidth;
-    craftTagCard.classList.add('is-nudge');
-    setTimeout(() => craftTagCard.classList.remove('is-nudge'), 260);
-  }
-
-  function syncStudioPreview() {
-    const fallbackName =
-      customerNameInput && customerNameInput.value.trim()
-        ? customerNameInput.value.trim()
-        : 'Someone Special';
-    if (studioPreviewName) {
-      studioPreviewName.textContent = studioState.tagName || fallbackName;
-    }
-    if (studioPreviewItem && giftSelect) {
-      studioPreviewItem.textContent = giftSelect.value;
-    }
-    if (studioPreviewShade) {
-      studioPreviewShade.textContent = studioState.shade;
-    }
-    if (studioPreviewOccasion) {
-      studioPreviewOccasion.textContent = studioState.occasion;
-    }
-  }
-
-  shadeSwatches.forEach((swatch) => {
-    swatch.addEventListener('click', () => {
-      shadeSwatches.forEach((s) => s.classList.remove('is-active'));
-      swatch.classList.add('is-active');
-      const shade = swatch.getAttribute('data-shade') || 'Sage & Ivory';
-      const accent = swatch.getAttribute('data-accent') || '#4F6B4F';
-      const tint = swatch.getAttribute('data-tint') || '#E3EAD9';
-      studioState.shade = shade;
-      studioState.touched = true;
-      if (craftStudio) {
-        craftStudio.style.setProperty('--studio-accent', accent);
-        craftStudio.style.setProperty('--studio-tint', tint);
-      }
-      syncStudioPreview();
-      nudgeTagPreview();
-      spawnFloralBurst(swatch, accent);
-    });
-  });
-
-  occasionChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      occasionChips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
-      studioState.occasion = chip.getAttribute('data-occasion') || 'Birthday';
-      studioState.touched = true;
-      syncStudioPreview();
-      nudgeTagPreview();
-    });
-  });
-
-  if (studioTagInput) {
-    studioTagInput.addEventListener('input', () => {
-      studioState.tagName = studioTagInput.value.trim();
-      studioState.touched = true;
-      syncStudioPreview();
-    });
-  }
-
-  if (customerNameInput) {
-    customerNameInput.addEventListener('input', syncStudioPreview);
-  }
-
-  if (giftSelect) {
-    giftSelect.addEventListener('change', () => {
-      syncStudioPreview();
-      nudgeTagPreview();
-    });
-  }
-
-  if (applyStudioBtn && detailsField) {
-    applyStudioBtn.addEventListener('click', () => {
-      const tagLabel = studioState.tagName || 'Optional / Same as buyer';
-      const designSummary = `Design Preferences -> Shade: ${studioState.shade} | Occasion: ${studioState.occasion} | Tag Name: ${tagLabel}`;
-      const existingLines = detailsField.value
-        .split('\n')
-        .filter((line) => !line.startsWith('Design Preferences ->'));
-      const prefix = existingLines.join('\n').trim();
-      detailsField.value = prefix ? `${prefix}\n${designSummary}` : `${designSummary}\n`;
-      studioState.touched = true;
-      showToast('Custom tag design added to details');
-      spawnFloralBurst(applyStudioBtn);
-      detailsField.focus({ preventScroll: true });
-    });
-  }
-
-  syncStudioPreview();
 
   // 10. Custom order form submission -> Formatted WhatsApp message
   const orderForm = document.getElementById('custom-order-form');
@@ -1095,13 +980,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       messageLines.push(`Details: ${details}`);
-      if (studioState.touched && !details.includes('Design Preferences ->')) {
-        messageLines.push(
-          `Preferred Shade: ${studioState.shade} | Occasion: ${studioState.occasion}${
-            studioState.tagName ? ` | Tag Name: ${studioState.tagName}` : ''
-          }`
-        );
-      }
 
       const formattedMessage = messageLines.join('\n');
       const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(

@@ -990,85 +990,6 @@
           </div>
 
           <div class="order-card reveal reveal-zoom">
-            <!-- Interactive Custom Gift Tag & Colour Studio -->
-            <div id="craft-studio" class="craft-studio-box" style="--studio-accent: #4F6B4F; --studio-tint: #E3EAD9;">
-              <div class="craft-tag-stage">
-                <div class="craft-tag-pin" aria-hidden="true"></div>
-                <div class="craft-tag-card" id="craft-tag-card">
-                  <div class="craft-tag-hole" aria-hidden="true"></div>
-                  <svg class="craft-tag-bow" viewBox="0 0 80 42" fill="none" aria-hidden="true">
-                    <path d="M40 20C27 7 12 10 14 22C16 31 29 29 40 20Z" fill="var(--studio-accent)" opacity="0.88" />
-                    <path d="M40 20C53 7 68 10 66 22C64 31 51 29 40 20Z" fill="var(--studio-accent)" opacity="0.88" />
-                    <path d="M36 22L28 39M44 22L52 39" stroke="var(--studio-accent)" stroke-width="3" stroke-linecap="round" />
-                    <circle cx="40" cy="20" r="5.5" fill="#FBF8EC" stroke="var(--studio-accent)" stroke-width="2.5" />
-                  </svg>
-                  <span class="craft-tag-kicker">Handmade Tag Preview</span>
-                  <p class="craft-tag-name" id="studio-preview-name">Someone Special</p>
-                  <p class="craft-tag-item" id="studio-preview-item">Key Chain (&#8377;39)</p>
-                  <div class="craft-tag-pills">
-                    <span class="craft-tag-pill" id="studio-preview-shade">Sage &amp; Ivory</span>
-                    <span class="craft-tag-pill craft-tag-pill-soft" id="studio-preview-occasion">Birthday</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="craft-studio-controls">
-                <div class="studio-head">
-                  <span class="studio-eyebrow">Interactive Gift Studio</span>
-                  <h3 class="studio-title">Preview your colour &amp; gift tag</h3>
-                </div>
-
-                <div class="studio-block">
-                  <span class="studio-label">1. Pick shade palette:</span>
-                  <div class="shade-swatch-row" role="group" aria-label="Choose colour shade">
-                    <button type="button" class="shade-swatch is-active" data-shade="Sage & Ivory"
-                      data-accent="#4F6B4F" data-tint="#E3EAD9" title="Sage & Ivory" aria-label="Sage & Ivory">
-                      <span style="background: linear-gradient(135deg, #4F6B4F 50%, #E3EAD9 50%);"></span>
-                    </button>
-                    <button type="button" class="shade-swatch" data-shade="Blush Rose"
-                      data-accent="#C96B7E" data-tint="#FCE6EC" title="Blush Rose" aria-label="Blush Rose">
-                      <span style="background: linear-gradient(135deg, #C96B7E 50%, #FCE6EC 50%);"></span>
-                    </button>
-                    <button type="button" class="shade-swatch" data-shade="Lavender Mist"
-                      data-accent="#7C68A6" data-tint="#EFEAFB" title="Lavender Mist" aria-label="Lavender Mist">
-                      <span style="background: linear-gradient(135deg, #7C68A6 50%, #EFEAFB 50%);"></span>
-                    </button>
-                    <button type="button" class="shade-swatch" data-shade="Sky Blue"
-                      data-accent="#3E75B5" data-tint="#E5F1FC" title="Sky Blue" aria-label="Sky Blue">
-                      <span style="background: linear-gradient(135deg, #3E75B5 50%, #E5F1FC 50%);"></span>
-                    </button>
-                    <button type="button" class="shade-swatch" data-shade="Sunflower Gold"
-                      data-accent="#C48622" data-tint="#FFF4D8" title="Sunflower Gold" aria-label="Sunflower Gold">
-                      <span style="background: linear-gradient(135deg, #C48622 50%, #FFF4D8 50%);"></span>
-                    </button>
-                    <button type="button" class="shade-swatch" data-shade="Ruby Red"
-                      data-accent="#B54049" data-tint="#FDE8EA" title="Ruby Red" aria-label="Ruby Red">
-                      <span style="background: linear-gradient(135deg, #B54049 50%, #FDE8EA 50%);"></span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="studio-block">
-                  <span class="studio-label">2. Occasion:</span>
-                  <div class="occasion-chip-row" role="group" aria-label="Choose gift occasion">
-                    <button type="button" class="occasion-chip is-active" data-occasion="Birthday">Birthday</button>
-                    <button type="button" class="occasion-chip" data-occasion="Anniversary">Anniversary</button>
-                    <button type="button" class="occasion-chip" data-occasion="Bestie Gift">Bestie Gift</button>
-                    <button type="button" class="occasion-chip" data-occasion="Return Gift">Return Gift</button>
-                    <button type="button" class="occasion-chip" data-occasion="Just Because">Just Because</button>
-                  </div>
-                </div>
-
-                <div class="studio-inline-row">
-                  <input type="text" id="studio-tag-name" class="studio-tag-input" maxlength="28"
-                    placeholder="Name or initials on tag (e.g. Ananya)" aria-label="Name or initials on gift tag" />
-                  <button type="button" id="apply-studio-btn" class="studio-apply-btn">
-                    Add to details &darr;
-                  </button>
-                </div>
-              </div>
-            </div>
-
             <form id="custom-order-form" class="order-form" novalidate>
               <div class="form-row">
                 <div class="form-group">
@@ -1078,7 +999,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="customer-phone">Phone number <span class="optional-mark">(optional)</span></label>
+                  <label for="customer-phone">Phone <span class="optional-mark">(optional)</span></label>
                   <input type="tel" id="customer-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
                 </div>
               </div>
@@ -1099,11 +1020,8 @@
 
               <div class="form-group">
                 <label for="order-details">Details <span class="required-mark">*</span></label>
-                <textarea id="order-details" name="details" rows="3"
-                  placeholder="Name, colours, occasion, date needed..." required></textarea>
-                <p class="field-hint">
-                  Mention the name or initials, preferred colours, occasion, and the date you need it by.
-                </p>
+                <textarea id="order-details" name="details" rows="2"
+                  placeholder="Colours, name/initials, occasion &amp; date needed..." required></textarea>
               </div>
 
               <div id="form-error" class="form-error" role="alert" hidden></div>
@@ -1135,10 +1053,10 @@
             </div>
 
             <div class="direct-whatsapp-box">
-              <span class="direct-whatsapp-text">Prefer to chat directly instead?</span>
+              <span class="direct-whatsapp-text">Prefer to chat directly?</span>
               <a href="https://wa.me/916391409332?text=Hi%20Vallari%20Hastkala%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20order."
-                target="_blank" rel="noopener noreferrer" class="btn btn-secondary js-whatsapp-direct">
-                Chat on WhatsApp
+                target="_blank" rel="noopener noreferrer" class="seller-link js-whatsapp-direct">
+                Chat on WhatsApp &rarr;
               </a>
             </div>
           </div>
