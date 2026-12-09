@@ -1577,7 +1577,6 @@ a:focus-visible {
   padding: 0.52rem;
   overflow: hidden;
   background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F4ECE0 100%);
-  background-size: 220% 100%;
   border-bottom: 1px solid rgba(156, 175, 136, 0.32);
   cursor: zoom-in;
 }
@@ -1589,11 +1588,11 @@ a:focus-visible {
     #EEF3E7 45%,
     #F7F1E1 65%
   );
+  background-size: 220% 100%;
   animation: imgShimmer 1.8s ease-in-out infinite;
 }
 
 .product-image-wrap.is-img-ready {
-  background-image: none;
   animation: none;
 }
 
@@ -1944,12 +1943,12 @@ a:focus-visible {
   grid-template-columns: 0.88fr 1.12fr;
   gap: 2.25rem;
   align-items: center;
-  background-color: var(--bg-card);
-  border: 1px solid var(--sage);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(156, 175, 136, 0.45);
   border-top: 4px solid var(--sage-deep);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 14px 34px rgba(47, 59, 47, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .about-studio-panel {
@@ -2434,12 +2433,12 @@ a:focus-visible {
 }
 
 .order-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--sage);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(156, 175, 136, 0.45);
   border-top: 3px solid var(--sage-deep);
   border-radius: var(--radius-md);
   padding: 1.15rem 1.25rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 14px 34px rgba(47, 59, 47, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
