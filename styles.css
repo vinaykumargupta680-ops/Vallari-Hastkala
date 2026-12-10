@@ -286,6 +286,19 @@ p {
   }
 }
 
+@keyframes watermarkLoadIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate(-50%, -44%) rotate(-18deg) scale(0.84);
+  }
+  100% {
+    opacity: 0.12;
+    filter: blur(0px);
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  }
+}
+
 @keyframes watermarkFloat {
   0%, 100% {
     transform: translate(-50%, -50%) rotate(-12deg) scale(1);
@@ -961,17 +974,19 @@ a:focus-visible {
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  opacity: 0.045;
-  animation: watermarkFloat 16s ease-in-out infinite;
+  opacity: 0;
+  animation:
+    watermarkLoadIn 1.35s var(--ease-out-expo) 0.12s forwards,
+    watermarkFloat 16s ease-in-out 1.5s infinite;
 }
 
 .ambient-watermark-mark {
-  width: clamp(90px, 12vw, 150px);
-  height: clamp(90px, 12vw, 150px);
+  width: clamp(94px, 12.5vw, 155px);
+  height: clamp(94px, 12.5vw, 155px);
   object-fit: contain;
   margin-bottom: 0.35rem;
-  opacity: 0.85;
-  filter: grayscale(20%);
+  opacity: 0.95;
+  filter: contrast(1.16);
 }
 
 .ambient-watermark-text {
@@ -981,17 +996,17 @@ a:focus-visible {
   font-style: italic;
   letter-spacing: 0.03em;
   line-height: 1;
-  color: var(--sage-deep);
+  color: var(--text-dark);
 }
 
 .ambient-watermark-sub {
-  margin-top: 0.4rem;
+  margin-top: 0.42rem;
   font-family: var(--font-body);
   font-size: clamp(0.75rem, 1.3vw, 1.05rem);
   font-weight: 700;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--sage-deep);
+  color: var(--text-dark);
 }
 
 /* =========================================================
@@ -3341,6 +3356,11 @@ a:focus-visible {
 
   .studio-stamp-seal {
     animation: none;
+  }
+
+  .ambient-watermark {
+    opacity: 0.12;
+    filter: none;
   }
 }
 
