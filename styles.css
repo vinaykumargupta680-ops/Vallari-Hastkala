@@ -901,7 +901,7 @@ a:focus-visible {
 
 .ambient-bloom {
   position: absolute;
-  will-change: transform;
+  will-change: transform, translate;
 }
 
 .ambient-bloom-1 {
@@ -910,6 +910,7 @@ a:focus-visible {
   width: 110px;
   height: 110px;
   color: var(--sage);
+  translate: 0 calc(var(--scroll-y, 0px) * -0.06);
   animation: bloomFloatSpin 16s ease-in-out infinite;
 }
 
@@ -920,6 +921,7 @@ a:focus-visible {
   height: 126px;
   color: var(--sage-deep);
   opacity: 0.55;
+  translate: 0 calc(var(--scroll-y, 0px) * 0.05);
   animation: bloomFloatReverse 19s ease-in-out infinite;
 }
 
@@ -929,6 +931,7 @@ a:focus-visible {
   width: 96px;
   height: 96px;
   color: #D98E7E;
+  translate: 0 calc(var(--scroll-y, 0px) * -0.045);
   animation: bloomFloatSpin 18s ease-in-out infinite -4s;
 }
 
@@ -938,7 +941,45 @@ a:focus-visible {
   width: 92px;
   height: 92px;
   color: var(--sage);
+  translate: 0 calc(var(--scroll-y, 0px) * 0.04);
   animation: bloomFloatReverse 15s ease-in-out infinite -7s;
+}
+
+/* Cursor-Following Soft Botanical Aura & Fly-to-Cart Chip */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 175, 136, 0.16) 0%, rgba(232, 184, 166, 0.07) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 2;
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: left, top, opacity;
+}
+
+.cursor-aura.is-active {
+  opacity: 1;
+}
+
+.fly-cart-clone {
+  position: fixed;
+  z-index: 220;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--sage-deep);
+  background-color: var(--bg-card);
+  box-shadow: 0 12px 28px rgba(47, 59, 47, 0.25);
+  pointer-events: none;
+  transition:
+    transform 0.68s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.68s ease;
 }
 
 .ambient-petal {
@@ -1080,6 +1121,7 @@ a:focus-visible {
 .craft-marquee-track {
   display: flex;
   width: max-content;
+  translate: var(--marquee-scroll-shift, 0px) 0;
   animation: marqueeScroll 28s linear infinite;
 }
 
@@ -1203,9 +1245,14 @@ a:focus-visible {
   flex-shrink: 0;
 }
 
+.hero-content {
+  translate: 0 calc(var(--hero-scroll, 0px) * -0.18);
+}
+
 .hero-media {
   display: flex;
   justify-content: center;
+  translate: 0 calc(var(--hero-scroll, 0px) * 0.14);
 }
 
 .hero-frame-stack {
@@ -1903,13 +1950,21 @@ a:focus-visible {
     opacity 0.65s var(--ease-out-expo);
 }
 
-.step-card:hover {
-  transform: translateY(-5px);
+.step-card:hover,
+.step-card.is-step-active {
+  transform: translateY(-6px);
   border-color: var(--sage-deep);
   box-shadow: var(--shadow-hover);
 }
 
-.step-number {
+.step-card:hover .step-number,
+.step-card.is-step-active .step-number {
+  background-color: var(--sage-deep);
+  color: var(--bg-ivory);
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.step-card .step-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1929,7 +1984,7 @@ a:focus-visible {
     transform 0.3s var(--ease-out-expo);
 }
 
-.step-card:hover .step-number {
+.step-card:hover .step-card .step-number {
   background-color: var(--sage-deep);
   color: var(--bg-ivory);
   transform: scale(1.08) rotate(-4deg);
@@ -3362,6 +3417,16 @@ a:focus-visible {
     opacity: 0.24;
     filter: none;
   }
+
+  .cursor-aura {
+    display: none;
+  }
+
+  .hero-content,
+  .hero-media,
+  .ambient-bloom {
+    translate: none;
+  }
 }
 
 /* =========================================================
@@ -3372,6 +3437,11 @@ a:focus-visible {
     grid-template-columns: 1fr;
     gap: 2.5rem;
     text-align: center;
+  }
+
+  .hero-content,
+  .hero-media {
+    translate: none;
   }
 
   .hero-text {

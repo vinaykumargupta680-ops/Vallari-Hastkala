@@ -103,6 +103,157 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.removeProperty('--ry');
       });
     });
+
+    // Smooth Pointer Cursor Aura
+    const cursorAura = document.createElement('div');
+    cursorAura.className = 'cursor-aura';
+    cursorAura.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursorAura);
+
+    let auraTargetX = -200;
+    let auraTargetY = -200;
+    let auraX = -200;
+    let auraY = -200;
+    let auraLoopActive = false;
+
+    function tickCursorAura() {
+      auraX += (auraTargetX - auraX) * 0.15;
+      auraY += (auraTargetY - auraY) * 0.15;
+      cursorAura.style.left = `${auraX.toFixed(1)}px`;
+      cursorAura.style.top = `${auraY.toFixed(1)}px`;
+      if (Math.abs(auraTargetX - auraX) > 0.3 || Math.abs(auraTargetY - auraY) > 0.3) {
+        window.requestAnimationFrame(tickCursorAura);
+      } else {
+        auraLoopActive = false;
+      }
+    }
+
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        auraTargetX = e.clientX;
+        auraTargetY = e.clientY;
+        cursorAura.classList.add('is-active');
+        if (!auraLoopActive) {
+          auraLoopActive = true;
+          window.requestAnimationFrame(tickCursorAura);
+        }
+      },
+      { passive: true }
+    );
+    document.addEventListener('mouseleave', () => {
+      cursorAura.classList.remove('is-active');
+    });
+
+    // Subtle Magnetic Pull on Key Interactive Buttons
+    document
+      .querySelectorAll('.btn-primary, .floating-whatsapp, .back-to-top-btn')
+      .forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          btn.style.transform = `translate3d(${(dx * 4).toFixed(1)}px, ${(dy * 3 - 2).toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+  }
+
+  // 2e. Dynamic Scroll-Driven Parallax & Velocity Motion
+  if (!prefersReducedMotion) {
+    let smoothScroll = window.scrollY || 0;
+    let scrollVelocity = 0;
+    let lastRawScroll = smoothScroll;
+    let scrollMotionActive = false;
+
+    function tickDynamicScroll() {
+      const targetScroll = window.scrollY || 0;
+      const delta = targetScroll - lastRawScroll;
+      lastRawScroll = targetScroll;
+      scrollVelocity = scrollVelocity * 0.82 + delta * 0.35;
+      smoothScroll += (targetScroll - smoothScroll) * 0.14;
+
+      const root = document.documentElement;
+      root.style.setProperty('--scroll-y', `${Math.min(smoothScroll, 1400).toFixed(1)}px`);
+      root.style.setProperty('--hero-scroll', `${Math.min(smoothScroll, 420).toFixed(1)}px`);
+      root.style.setProperty(
+        '--marquee-scroll-shift',
+        `${Math.max(-90, Math.min(90, -scrollVelocity * 1.4)).toFixed(1)}px`
+      );
+
+      if (Math.abs(targetScroll - smoothScroll) > 0.35 || Math.abs(scrollVelocity) > 0.25) {
+        window.requestAnimationFrame(tickDynamicScroll);
+      } else {
+        scrollVelocity = 0;
+        root.style.setProperty('--marquee-scroll-shift', '0px');
+        scrollMotionActive = false;
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollMotionActive) {
+          scrollMotionActive = true;
+          window.requestAnimationFrame(tickDynamicScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 2f. Fly-to-Cart Product Image Arc
+  function flyToCart(sourceImgEl) {
+    if (prefersReducedMotion || !sourceImgEl) return;
+    const isMobile = window.innerWidth <= 900;
+    const targetBtn = document.querySelector(
+      isMobile
+        ? '.mobile-header .js-open-drawer[data-drawer-tab="cart"]'
+        : '.side-quick-bar .js-open-drawer[data-drawer-tab="cart"]'
+    );
+    if (!targetBtn) return;
+
+    const srcRect = sourceImgEl.getBoundingClientRect();
+    const dstRect = targetBtn.getBoundingClientRect();
+    if (srcRect.width === 0 || dstRect.width === 0) return;
+
+    const clone = document.createElement('img');
+    clone.src = sourceImgEl.currentSrc || sourceImgEl.src;
+    clone.alt = '';
+    clone.className = 'fly-cart-clone';
+    const startX = srcRect.left + srcRect.width / 2 - 26;
+    const startY = srcRect.top + srcRect.height / 2 - 26;
+    clone.style.left = `${startX}px`;
+    clone.style.top = `${startY}px`;
+    document.body.appendChild(clone);
+
+    const dx = dstRect.left + dstRect.width / 2 - (srcRect.left + srcRect.width / 2);
+    const dy = dstRect.top + dstRect.height / 2 - (srcRect.top + srcRect.height / 2);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        clone.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.32) rotate(12deg)`;
+        clone.style.opacity = '0.2';
+      });
+    });
+
+    setTimeout(() => clone.remove(), 700);
+  }
+
+  // 2g. Sequential Active Step Highlight Wave ("How ordering works")
+  const stepCards = Array.from(document.querySelectorAll('.steps-grid .step-card'));
+  if (!prefersReducedMotion && stepCards.length > 0) {
+    let activeStepIdx = 0;
+    setInterval(() => {
+      const gridRect = stepCards[0].parentElement.getBoundingClientRect();
+      if (gridRect.bottom < 0 || gridRect.top > window.innerHeight) return;
+      stepCards.forEach((sc, idx) => {
+        sc.classList.toggle('is-step-active', idx === activeStepIdx);
+      });
+      activeStepIdx = (activeStepIdx + 1) % stepCards.length;
+    }, 1500);
   }
 
   // 2d. Tactile Floral Micro-Burst on Likes, Cart & Studio Taps
@@ -507,6 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bumpBadges('.js-cart-count');
         showToast(`Added ${item.name} to cart`);
         spawnFloralBurst(cartBtn);
+        flyToCart(card.querySelector('.product-image-wrap img'));
         if (bagDrawer && bagDrawer.classList.contains('is-open')) renderDrawer();
       });
     }
@@ -870,6 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bumpBadges('.js-cart-count');
       showToast(`Added ${activeLightboxProduct.name} to cart`);
       spawnFloralBurst(lightboxAddCart);
+      flyToCart(lightboxImg);
     });
   }
 
